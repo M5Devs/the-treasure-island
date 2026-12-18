@@ -1,0 +1,284 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "count-easy-1",
+      "difficulty": "easy",
+      "kind": "count",
+      "count": 2,
+      "item": "coin"
+    },
+    {
+      "id": "count-easy-2",
+      "difficulty": "easy",
+      "kind": "count",
+      "count": 3,
+      "item": "gem"
+    },
+    {
+      "id": "count-easy-3",
+      "difficulty": "easy",
+      "kind": "count",
+      "count": 4,
+      "item": "coin"
+    },
+    {
+      "id": "count-easy-4",
+      "difficulty": "easy",
+      "kind": "count",
+      "count": 5,
+      "item": "gem"
+    },
+    {
+      "id": "count-easy-5",
+      "difficulty": "easy",
+      "kind": "count",
+      "count": 3,
+      "item": "coin"
+    },
+    {
+      "id": "count-easy-6",
+      "difficulty": "easy",
+      "kind": "count",
+      "count": 4,
+      "item": "gem"
+    },
+    {
+      "id": "missing-easy-1",
+      "difficulty": "easy",
+      "kind": "missing",
+      "start": 1,
+      "step": 1,
+      "length": 5,
+      "index": 3
+    },
+    {
+      "id": "missing-easy-2",
+      "difficulty": "easy",
+      "kind": "missing",
+      "start": 2,
+      "step": 1,
+      "length": 5,
+      "index": 2
+    },
+    {
+      "id": "missing-easy-3",
+      "difficulty": "easy",
+      "kind": "missing",
+      "start": 4,
+      "step": 1,
+      "length": 5,
+      "index": 4
+    },
+    {
+      "id": "missing-easy-4",
+      "difficulty": "easy",
+      "kind": "missing",
+      "start": 6,
+      "step": 1,
+      "length": 5,
+      "index": 1
+    },
+    {
+      "id": "add-easy-1",
+      "difficulty": "easy",
+      "kind": "add",
+      "a": 1,
+      "b": 1
+    },
+    {
+      "id": "add-easy-2",
+      "difficulty": "easy",
+      "kind": "add",
+      "a": 2,
+      "b": 1
+    },
+    {
+      "id": "add-easy-3",
+      "difficulty": "easy",
+      "kind": "add",
+      "a": 2,
+      "b": 2
+    },
+    {
+      "id": "count-medium-1",
+      "difficulty": "medium",
+      "kind": "count",
+      "count": 4,
+      "item": "gem"
+    },
+    {
+      "id": "count-medium-2",
+      "difficulty": "medium",
+      "kind": "count",
+      "count": 6,
+      "item": "coin"
+    },
+    {
+      "id": "count-medium-3",
+      "difficulty": "medium",
+      "kind": "count",
+      "count": 7,
+      "item": "gem"
+    },
+    {
+      "id": "count-medium-4",
+      "difficulty": "medium",
+      "kind": "count",
+      "count": 9,
+      "item": "coin"
+    },
+    {
+      "id": "missing-medium-1",
+      "difficulty": "medium",
+      "kind": "missing",
+      "start": 5,
+      "step": 2,
+      "length": 5,
+      "index": 2
+    },
+    {
+      "id": "missing-medium-2",
+      "difficulty": "medium",
+      "kind": "missing",
+      "start": 8,
+      "step": 2,
+      "length": 5,
+      "index": 3
+    },
+    {
+      "id": "missing-medium-3",
+      "difficulty": "medium",
+      "kind": "missing",
+      "start": 10,
+      "step": 1,
+      "length": 5,
+      "index": 4
+    },
+    {
+      "id": "add-medium-1",
+      "difficulty": "medium",
+      "kind": "add",
+      "a": 3,
+      "b": 2
+    },
+    {
+      "id": "add-medium-2",
+      "difficulty": "medium",
+      "kind": "add",
+      "a": 4,
+      "b": 3
+    },
+    {
+      "id": "add-medium-3",
+      "difficulty": "medium",
+      "kind": "add",
+      "a": 5,
+      "b": 4
+    },
+    {
+      "id": "sub-medium-1",
+      "difficulty": "medium",
+      "kind": "sub",
+      "a": 5,
+      "b": 2
+    },
+    {
+      "id": "sub-medium-2",
+      "difficulty": "medium",
+      "kind": "sub",
+      "a": 7,
+      "b": 3
+    },
+    {
+      "id": "count-hard-1",
+      "difficulty": "hard",
+      "kind": "count",
+      "count": 6,
+      "item": "coin"
+    },
+    {
+      "id": "count-hard-2",
+      "difficulty": "hard",
+      "kind": "count",
+      "count": 8,
+      "item": "coin"
+    },
+    {
+      "id": "count-hard-3",
+      "difficulty": "hard",
+      "kind": "count",
+      "count": 10,
+      "item": "coin"
+    },
+    {
+      "id": "missing-hard-1",
+      "difficulty": "hard",
+      "kind": "missing",
+      "start": 6,
+      "step": 2,
+      "length": 5,
+      "index": 3
+    },
+    {
+      "id": "missing-hard-2",
+      "difficulty": "hard",
+      "kind": "missing",
+      "start": 11,
+      "step": 1,
+      "length": 5,
+      "index": 2
+    },
+    {
+      "id": "missing-hard-3",
+      "difficulty": "hard",
+      "kind": "missing",
+      "start": 12,
+      "step": 2,
+      "length": 5,
+      "index": 4
+    },
+    {
+      "id": "add-hard-1",
+      "difficulty": "hard",
+      "kind": "add",
+      "a": 6,
+      "b": 5
+    },
+    {
+      "id": "add-hard-2",
+      "difficulty": "hard",
+      "kind": "add",
+      "a": 7,
+      "b": 6
+    },
+    {
+      "id": "add-hard-3",
+      "difficulty": "hard",
+      "kind": "add",
+      "a": 8,
+      "b": 7
+    },
+    {
+      "id": "sub-hard-1",
+      "difficulty": "hard",
+      "kind": "sub",
+      "a": 9,
+      "b": 4
+    },
+    {
+      "id": "sub-hard-2",
+      "difficulty": "hard",
+      "kind": "sub",
+      "a": 12,
+      "b": 5
+    },
+    {
+      "id": "sub-hard-3",
+      "difficulty": "hard",
+      "kind": "sub",
+      "a": 15,
+      "b": 6
+    }
+  ]
+}

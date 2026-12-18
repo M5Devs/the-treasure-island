@@ -1,0 +1,161 @@
+{
+  "version": 1,
+  "themes": [
+    {
+      "id": "en-easy-farm",
+      "lang": "en",
+      "difficulty": "easy",
+      "theme": "Farm animals",
+      "grid": 4,
+      "words": [
+        "cat",
+        "dog",
+        "hen",
+        "cow"
+      ]
+    },
+    {
+      "id": "en-easy-sky",
+      "lang": "en",
+      "difficulty": "easy",
+      "theme": "Sky and space",
+      "grid": 4,
+      "words": [
+        "sun",
+        "star",
+        "moon",
+        "sky"
+      ]
+    },
+    {
+      "id": "en-medium-fruits",
+      "lang": "en",
+      "difficulty": "medium",
+      "theme": "Fruits",
+      "grid": 5,
+      "words": [
+        "apple",
+        "grape",
+        "lemon",
+        "pear"
+      ]
+    },
+    {
+      "id": "en-medium-sea",
+      "lang": "en",
+      "difficulty": "medium",
+      "theme": "Sea life",
+      "grid": 5,
+      "words": [
+        "fish",
+        "crab",
+        "seal",
+        "whale"
+      ]
+    },
+    {
+      "id": "en-hard-nature",
+      "lang": "en",
+      "difficulty": "hard",
+      "theme": "Nature",
+      "grid": 6,
+      "words": [
+        "river",
+        "cloud",
+        "flower",
+        "rain"
+      ]
+    },
+    {
+      "id": "en-hard-jobs",
+      "lang": "en",
+      "difficulty": "hard",
+      "theme": "Jobs",
+      "grid": 6,
+      "words": [
+        "doctor",
+        "pilot",
+        "baker",
+        "farmer"
+      ]
+    },
+    {
+      "id": "ar-easy-farm",
+      "lang": "ar",
+      "difficulty": "easy",
+      "theme": "حيوانات المزرعة",
+      "grid": 4,
+      "words": [
+        "قطة",
+        "كلب",
+        "بطة",
+        "بقرة"
+      ]
+    },
+    {
+      "id": "ar-easy-sky",
+      "lang": "ar",
+      "difficulty": "easy",
+      "theme": "السماء",
+      "grid": 4,
+      "words": [
+        "شمس",
+        "قمر",
+        "نجم",
+        "سحاب"
+      ]
+    },
+    {
+      "id": "ar-medium-fruits",
+      "lang": "ar",
+      "difficulty": "medium",
+      "theme": "فواكه",
+      "grid": 5,
+      "words": [
+        "تفاح",
+        "عنب",
+        "موز",
+        "تين"
+      ]
+    },
+    {
+      "id": "ar-medium-sea",
+      "lang": "ar",
+      "difficulty": "medium",
+      "theme": "البحر",
+      "grid": 5,
+      "words": [
+        "سمك",
+        "حوت",
+        "قرش",
+        "بحر"
+      ]
+    },
+    {
+      "id": "ar-hard-nature",
+      "lang": "ar",
+      "difficulty": "hard",
+      "theme": "طبيعة",
+      "grid": 6,
+      "words": [
+        "شجرة",
+        "زهرة",
+        "نهر",
+        "مطر"
+      ]
+    },
+    {
+      "id": "ar-hard-jobs",
+      "lang": "ar",
+      "difficulty": "hard",
+      "theme": "مهن",
+      "grid": 6,
+      "words": [
+        "طبيب",
+        "معلم",
+        "طيار",
+        "خباز"
+      ]
+    }
+  ]
+}

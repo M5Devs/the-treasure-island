@@ -1,0 +1,943 @@
+{
+  "version": 1,
+  "boards": [
+    {
+      "id": "ar-easy-1",
+      "lang": "ar",
+      "difficulty": "easy",
+      "title": "حيوانات",
+      "clues": [
+        {
+          "clue": "حيوان أليف يقول مواء",
+          "answer": "قطة",
+          "letterCount": 3,
+          "category": "animals",
+          "emoji": "🐱",
+          "chunks": [
+            "ق",
+            "طة"
+          ]
+        },
+        {
+          "clue": "حيوان وفيّ يحرس البيت",
+          "answer": "كلب",
+          "letterCount": 3,
+          "category": "animals",
+          "emoji": "🐶",
+          "chunks": [
+            "كل",
+            "ب"
+          ]
+        },
+        {
+          "clue": "طائر يسبح في الماء",
+          "answer": "بطة",
+          "letterCount": 3,
+          "category": "animals",
+          "emoji": "🦆",
+          "chunks": [
+            "بط",
+            "ة"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-easy-2",
+      "lang": "ar",
+      "difficulty": "easy",
+      "title": "فواكه",
+      "clues": [
+        {
+          "clue": "حبات صغيرة في عناقيد",
+          "answer": "عنب",
+          "letterCount": 3,
+          "category": "fruits",
+          "emoji": "🍇",
+          "chunks": [
+            "عن",
+            "ب"
+          ]
+        },
+        {
+          "clue": "فاكهة صفراء يحبها القرد",
+          "answer": "موز",
+          "letterCount": 3,
+          "category": "fruits",
+          "emoji": "🍌",
+          "chunks": [
+            "مو",
+            "ز"
+          ]
+        },
+        {
+          "clue": "فاكهة حلوة بنفسجية",
+          "answer": "تين",
+          "letterCount": 3,
+          "category": "fruits",
+          "emoji": "🫒",
+          "chunks": [
+            "تي",
+            "ن"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-easy-3",
+      "lang": "ar",
+      "difficulty": "easy",
+      "title": "السماء",
+      "clues": [
+        {
+          "clue": "تشرق في الصباح وتنير الدنيا",
+          "answer": "شمس",
+          "letterCount": 3,
+          "category": "nature",
+          "emoji": "☀️",
+          "chunks": [
+            "شم",
+            "س"
+          ]
+        },
+        {
+          "clue": "يظهر في الليل",
+          "answer": "قمر",
+          "letterCount": 3,
+          "category": "nature",
+          "emoji": "🌙",
+          "chunks": [
+            "قم",
+            "ر"
+          ]
+        },
+        {
+          "clue": "يلمع في السماء",
+          "answer": "نجم",
+          "letterCount": 3,
+          "category": "nature",
+          "emoji": "⭐",
+          "chunks": [
+            "نج",
+            "م"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-medium-1",
+      "lang": "ar",
+      "difficulty": "medium",
+      "title": "حيوانات",
+      "clues": [
+        {
+          "clue": "يقفز ويأكل الجزر",
+          "answer": "أرنب",
+          "letterCount": 4,
+          "category": "animals",
+          "emoji": "🐰",
+          "chunks": [
+            "أر",
+            "نب"
+          ]
+        },
+        {
+          "clue": "رقبتها طويلة جداً",
+          "answer": "زرافة",
+          "letterCount": 5,
+          "category": "animals",
+          "emoji": "🦒",
+          "chunks": [
+            "زرا",
+            "فة"
+          ]
+        },
+        {
+          "clue": "له خرطوم كبير",
+          "answer": "فيل",
+          "letterCount": 3,
+          "category": "animals",
+          "emoji": "🐘",
+          "chunks": [
+            "في",
+            "ل"
+          ]
+        },
+        {
+          "clue": "يجري بسرعة كبيرة",
+          "answer": "حصان",
+          "letterCount": 4,
+          "category": "animals",
+          "emoji": "🐴",
+          "chunks": [
+            "حص",
+            "ان"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-medium-2",
+      "lang": "ar",
+      "difficulty": "medium",
+      "title": "فواكه",
+      "clues": [
+        {
+          "clue": "فاكهة حمراء لذيذة",
+          "answer": "تفاحة",
+          "letterCount": 5,
+          "category": "fruits",
+          "emoji": "🍎",
+          "chunks": [
+            "تف",
+            "ا",
+            "حة"
+          ]
+        },
+        {
+          "clue": "فاكهة برتقالية مليئة بالفيتامين",
+          "answer": "برتقال",
+          "letterCount": 6,
+          "category": "fruits",
+          "emoji": "🍊",
+          "chunks": [
+            "بر",
+            "تق",
+            "ال"
+          ]
+        },
+        {
+          "clue": "فاكهة حمراء صغيرة",
+          "answer": "فراولة",
+          "letterCount": 6,
+          "category": "fruits",
+          "emoji": "🍓",
+          "chunks": [
+            "فرا",
+            "ولة"
+          ]
+        },
+        {
+          "clue": "فاكهة صيفية خضراء من الخارج",
+          "answer": "بطيخ",
+          "letterCount": 4,
+          "category": "fruits",
+          "emoji": "🍉",
+          "chunks": [
+            "بط",
+            "يخ"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-medium-3",
+      "lang": "ar",
+      "difficulty": "medium",
+      "title": "طبيعة",
+      "clues": [
+        {
+          "clue": "لها أوراق وفروع",
+          "answer": "شجرة",
+          "letterCount": 4,
+          "category": "nature",
+          "emoji": "🌳",
+          "chunks": [
+            "شج",
+            "رة"
+          ]
+        },
+        {
+          "clue": "جميلة ورائحتها طيبة",
+          "answer": "زهرة",
+          "letterCount": 4,
+          "category": "nature",
+          "emoji": "🌸",
+          "chunks": [
+            "زه",
+            "رة"
+          ]
+        },
+        {
+          "clue": "مرتفع جداً",
+          "answer": "جبل",
+          "letterCount": 3,
+          "category": "nature",
+          "emoji": "⛰️",
+          "chunks": [
+            "جب",
+            "ل"
+          ]
+        },
+        {
+          "clue": "ماء يجري",
+          "answer": "نهر",
+          "letterCount": 3,
+          "category": "nature",
+          "emoji": "🏞️",
+          "chunks": [
+            "نه",
+            "ر"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-hard-1",
+      "lang": "ar",
+      "difficulty": "hard",
+      "title": "مهن",
+      "clues": [
+        {
+          "clue": "يعالج المرضى",
+          "answer": "طبيب",
+          "letterCount": 4,
+          "category": "jobs",
+          "emoji": "👨‍⚕️",
+          "chunks": [
+            "ط",
+            "بيب"
+          ]
+        },
+        {
+          "clue": "يعلّم في المدرسة",
+          "answer": "معلم",
+          "letterCount": 4,
+          "category": "jobs",
+          "emoji": "👩‍🏫",
+          "chunks": [
+            "مع",
+            "لم"
+          ]
+        },
+        {
+          "clue": "يقود الطائرة",
+          "answer": "طيار",
+          "letterCount": 4,
+          "category": "jobs",
+          "emoji": "👨‍✈️",
+          "chunks": [
+            "طي",
+            "ار"
+          ]
+        },
+        {
+          "clue": "يعمل بالخشب",
+          "answer": "نجار",
+          "letterCount": 4,
+          "category": "jobs",
+          "emoji": "🪚",
+          "chunks": [
+            "نج",
+            "ار"
+          ]
+        },
+        {
+          "clue": "يصنع الخبز",
+          "answer": "خباز",
+          "letterCount": 4,
+          "category": "jobs",
+          "emoji": "🥖",
+          "chunks": [
+            "خب",
+            "از"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-hard-2",
+      "lang": "ar",
+      "difficulty": "hard",
+      "title": "فضاء",
+      "clues": [
+        {
+          "clue": "يسافر إلى الفضاء",
+          "answer": "صاروخ",
+          "letterCount": 5,
+          "category": "space",
+          "emoji": "🚀",
+          "chunks": [
+            "صا",
+            "روخ"
+          ]
+        },
+        {
+          "clue": "يدور حول الشمس",
+          "answer": "كوكب",
+          "letterCount": 4,
+          "category": "space",
+          "emoji": "🪐",
+          "chunks": [
+            "كو",
+            "كب"
+          ]
+        },
+        {
+          "clue": "الكوكب الأحمر",
+          "answer": "مريخ",
+          "letterCount": 4,
+          "category": "space",
+          "emoji": "🔴",
+          "chunks": [
+            "مر",
+            "يخ"
+          ]
+        },
+        {
+          "clue": "تحتوي على نجوم كثيرة",
+          "answer": "مجرة",
+          "letterCount": 4,
+          "category": "space",
+          "emoji": "🌌",
+          "chunks": [
+            "مج",
+            "رة"
+          ]
+        },
+        {
+          "clue": "نرى به النجوم",
+          "answer": "تلسكوب",
+          "letterCount": 6,
+          "category": "space",
+          "emoji": "🔭",
+          "chunks": [
+            "تلس",
+            "كوب"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "ar-hard-3",
+      "lang": "ar",
+      "difficulty": "hard",
+      "title": "ألوان",
+      "clues": [
+        {
+          "clue": "لون التفاحة",
+          "answer": "أحمر",
+          "letterCount": 4,
+          "category": "colors",
+          "emoji": "🔴",
+          "chunks": [
+            "أح",
+            "مر"
+          ]
+        },
+        {
+          "clue": "لون السماء",
+          "answer": "أزرق",
+          "letterCount": 4,
+          "category": "colors",
+          "emoji": "🔵",
+          "chunks": [
+            "أز",
+            "رق"
+          ]
+        },
+        {
+          "clue": "لون الشمس",
+          "answer": "أصفر",
+          "letterCount": 4,
+          "category": "colors",
+          "emoji": "🟡",
+          "chunks": [
+            "أص",
+            "فر"
+          ]
+        },
+        {
+          "clue": "لون العشب",
+          "answer": "أخضر",
+          "letterCount": 4,
+          "category": "colors",
+          "emoji": "🟢",
+          "chunks": [
+            "أخ",
+            "ضر"
+          ]
+        },
+        {
+          "clue": "لون الباذنجان",
+          "answer": "بنفسجي",
+          "letterCount": 6,
+          "category": "colors",
+          "emoji": "🟣",
+          "chunks": [
+            "بنفس",
+            "جي"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-easy-1",
+      "lang": "en",
+      "difficulty": "easy",
+      "title": "Animals",
+      "clues": [
+        {
+          "clue": "A pet that says meow",
+          "answer": "cat",
+          "letterCount": 3,
+          "category": "animals",
+          "emoji": "🐱",
+          "chunks": [
+            "c",
+            "at"
+          ]
+        },
+        {
+          "clue": "A pet that barks",
+          "answer": "dog",
+          "letterCount": 3,
+          "category": "animals",
+          "emoji": "🐶",
+          "chunks": [
+            "d",
+            "og"
+          ]
+        },
+        {
+          "clue": "It swims and quacks",
+          "answer": "duck",
+          "letterCount": 4,
+          "category": "animals",
+          "emoji": "🦆",
+          "chunks": [
+            "d",
+            "uck"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-easy-2",
+      "lang": "en",
+      "difficulty": "easy",
+      "title": "Fruits",
+      "clues": [
+        {
+          "clue": "A crunchy red fruit",
+          "answer": "apple",
+          "letterCount": 5,
+          "category": "fruits",
+          "emoji": "🍎",
+          "chunks": [
+            "ap",
+            "ple"
+          ]
+        },
+        {
+          "clue": "A tiny fruit in bunches",
+          "answer": "grape",
+          "letterCount": 5,
+          "category": "fruits",
+          "emoji": "🍇",
+          "chunks": [
+            "gr",
+            "ape"
+          ]
+        },
+        {
+          "clue": "A sweet green fruit",
+          "answer": "pear",
+          "letterCount": 4,
+          "category": "fruits",
+          "emoji": "🍐",
+          "chunks": [
+            "p",
+            "ear"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-easy-3",
+      "lang": "en",
+      "difficulty": "easy",
+      "title": "Sky",
+      "clues": [
+        {
+          "clue": "It shines in the day",
+          "answer": "sun",
+          "letterCount": 3,
+          "category": "nature",
+          "emoji": "☀️",
+          "chunks": [
+            "s",
+            "un"
+          ]
+        },
+        {
+          "clue": "It glows at night",
+          "answer": "moon",
+          "letterCount": 4,
+          "category": "nature",
+          "emoji": "🌙",
+          "chunks": [
+            "m",
+            "oon"
+          ]
+        },
+        {
+          "clue": "It twinkles in the sky",
+          "answer": "star",
+          "letterCount": 4,
+          "category": "space",
+          "emoji": "⭐",
+          "chunks": [
+            "st",
+            "ar"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-medium-1",
+      "lang": "en",
+      "difficulty": "medium",
+      "title": "Animals",
+      "clues": [
+        {
+          "clue": "The king of the jungle",
+          "answer": "lion",
+          "letterCount": 4,
+          "category": "animals",
+          "emoji": "🦁",
+          "chunks": [
+            "l",
+            "ion"
+          ]
+        },
+        {
+          "clue": "Orange with black stripes",
+          "answer": "tiger",
+          "letterCount": 5,
+          "category": "animals",
+          "emoji": "🐯",
+          "chunks": [
+            "ti",
+            "ger"
+          ]
+        },
+        {
+          "clue": "A black and white bear",
+          "answer": "panda",
+          "letterCount": 5,
+          "category": "animals",
+          "emoji": "🐼",
+          "chunks": [
+            "pan",
+            "da"
+          ]
+        },
+        {
+          "clue": "It hops and eats carrots",
+          "answer": "rabbit",
+          "letterCount": 6,
+          "category": "animals",
+          "emoji": "🐰",
+          "chunks": [
+            "rab",
+            "bit"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-medium-2",
+      "lang": "en",
+      "difficulty": "medium",
+      "title": "Fruits",
+      "clues": [
+        {
+          "clue": "A long yellow fruit",
+          "answer": "banana",
+          "letterCount": 6,
+          "category": "fruits",
+          "emoji": "🍌",
+          "chunks": [
+            "ba",
+            "nana"
+          ]
+        },
+        {
+          "clue": "A round citrus fruit",
+          "answer": "orange",
+          "letterCount": 6,
+          "category": "fruits",
+          "emoji": "🍊",
+          "chunks": [
+            "or",
+            "ange"
+          ]
+        },
+        {
+          "clue": "A sour yellow fruit",
+          "answer": "lemon",
+          "letterCount": 5,
+          "category": "fruits",
+          "emoji": "🍋",
+          "chunks": [
+            "le",
+            "mon"
+          ]
+        },
+        {
+          "clue": "A small red fruit with a stone",
+          "answer": "cherry",
+          "letterCount": 6,
+          "category": "fruits",
+          "emoji": "🍒",
+          "chunks": [
+            "cher",
+            "ry"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-medium-3",
+      "lang": "en",
+      "difficulty": "medium",
+      "title": "Nature",
+      "clues": [
+        {
+          "clue": "Water that flows to the sea",
+          "answer": "river",
+          "letterCount": 5,
+          "category": "nature",
+          "emoji": "🏞️",
+          "chunks": [
+            "riv",
+            "er"
+          ]
+        },
+        {
+          "clue": "It floats in the sky",
+          "answer": "cloud",
+          "letterCount": 5,
+          "category": "nature",
+          "emoji": "☁️",
+          "chunks": [
+            "cl",
+            "oud"
+          ]
+        },
+        {
+          "clue": "It blooms in the garden",
+          "answer": "flower",
+          "letterCount": 6,
+          "category": "nature",
+          "emoji": "🌸",
+          "chunks": [
+            "flow",
+            "er"
+          ]
+        },
+        {
+          "clue": "A colourful arc after rain",
+          "answer": "rainbow",
+          "letterCount": 7,
+          "category": "nature",
+          "emoji": "🌈",
+          "chunks": [
+            "rain",
+            "bow"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-hard-1",
+      "lang": "en",
+      "difficulty": "hard",
+      "title": "Jobs",
+      "clues": [
+        {
+          "clue": "Helps people who are ill",
+          "answer": "doctor",
+          "letterCount": 6,
+          "category": "jobs",
+          "emoji": "👨‍⚕️",
+          "chunks": [
+            "doc",
+            "tor"
+          ]
+        },
+        {
+          "clue": "Works in a school",
+          "answer": "teacher",
+          "letterCount": 7,
+          "category": "jobs",
+          "emoji": "👩‍🏫",
+          "chunks": [
+            "teach",
+            "er"
+          ]
+        },
+        {
+          "clue": "Flies an aeroplane",
+          "answer": "pilot",
+          "letterCount": 5,
+          "category": "jobs",
+          "emoji": "👨‍✈️",
+          "chunks": [
+            "pi",
+            "lot"
+          ]
+        },
+        {
+          "clue": "Grows food on a farm",
+          "answer": "farmer",
+          "letterCount": 6,
+          "category": "jobs",
+          "emoji": "👨‍🌾",
+          "chunks": [
+            "far",
+            "mer"
+          ]
+        },
+        {
+          "clue": "Bakes bread and cakes",
+          "answer": "baker",
+          "letterCount": 5,
+          "category": "jobs",
+          "emoji": "🥖",
+          "chunks": [
+            "ba",
+            "ker"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-hard-2",
+      "lang": "en",
+      "difficulty": "hard",
+      "title": "Space",
+      "clues": [
+        {
+          "clue": "It flies into space",
+          "answer": "rocket",
+          "letterCount": 6,
+          "category": "space",
+          "emoji": "🚀",
+          "chunks": [
+            "rock",
+            "et"
+          ]
+        },
+        {
+          "clue": "It orbits a star",
+          "answer": "planet",
+          "letterCount": 6,
+          "category": "space",
+          "emoji": "🪐",
+          "chunks": [
+            "plan",
+            "et"
+          ]
+        },
+        {
+          "clue": "An icy traveller with a tail",
+          "answer": "comet",
+          "letterCount": 5,
+          "category": "space",
+          "emoji": "☄️",
+          "chunks": [
+            "co",
+            "met"
+          ]
+        },
+        {
+          "clue": "Billions of stars together",
+          "answer": "galaxy",
+          "letterCount": 6,
+          "category": "space",
+          "emoji": "🌌",
+          "chunks": [
+            "gal",
+            "axy"
+          ]
+        },
+        {
+          "clue": "It lets us see far away",
+          "answer": "telescope",
+          "letterCount": 9,
+          "category": "space",
+          "emoji": "🔭",
+          "chunks": [
+            "tele",
+            "scope"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "en-hard-3",
+      "lang": "en",
+      "difficulty": "hard",
+      "title": "Colours",
+      "clues": [
+        {
+          "clue": "The colour of the sun",
+          "answer": "yellow",
+          "letterCount": 6,
+          "category": "colors",
+          "emoji": "🟡",
+          "chunks": [
+            "yel",
+            "low"
+          ]
+        },
+        {
+          "clue": "The colour of grapes",
+          "answer": "purple",
+          "letterCount": 6,
+          "category": "colors",
+          "emoji": "🟣",
+          "chunks": [
+            "pur",
+            "ple"
+          ]
+        },
+        {
+          "clue": "The colour of a carrot",
+          "answer": "orange",
+          "letterCount": 6,
+          "category": "colors",
+          "emoji": "🟠",
+          "chunks": [
+            "or",
+            "ange"
+          ]
+        },
+        {
+          "clue": "A shiny grey colour",
+          "answer": "silver",
+          "letterCount": 6,
+          "category": "colors",
+          "emoji": "⚪",
+          "chunks": [
+            "sil",
+            "ver"
+          ]
+        },
+        {
+          "clue": "A blue-green colour",
+          "answer": "turquoise",
+          "letterCount": 9,
+          "category": "colors",
+          "emoji": "🟩",
+          "chunks": [
+            "tur",
+            "quoise"
+          ]
+        }
+      ]
+    }
+  ]
+}

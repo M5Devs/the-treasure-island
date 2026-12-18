@@ -1,0 +1,288 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "match-easy-circle",
+      "difficulty": "easy",
+      "kind": "match",
+      "shape": "circle"
+    },
+    {
+      "id": "match-easy-triangle",
+      "difficulty": "easy",
+      "kind": "match",
+      "shape": "triangle"
+    },
+    {
+      "id": "match-easy-square",
+      "difficulty": "easy",
+      "kind": "match",
+      "shape": "square"
+    },
+    {
+      "id": "match-easy-star",
+      "difficulty": "easy",
+      "kind": "match",
+      "shape": "star"
+    },
+    {
+      "id": "match-easy-diamond",
+      "difficulty": "easy",
+      "kind": "match",
+      "shape": "diamond"
+    },
+    {
+      "id": "find-easy-triangle",
+      "difficulty": "easy",
+      "kind": "find",
+      "shape": "triangle"
+    },
+    {
+      "id": "find-easy-square",
+      "difficulty": "easy",
+      "kind": "find",
+      "shape": "square"
+    },
+    {
+      "id": "find-easy-star",
+      "difficulty": "easy",
+      "kind": "find",
+      "shape": "star"
+    },
+    {
+      "id": "find-easy-diamond",
+      "difficulty": "easy",
+      "kind": "find",
+      "shape": "diamond"
+    },
+    {
+      "id": "pattern-easy-1",
+      "difficulty": "easy",
+      "kind": "pattern",
+      "pattern": [
+        "circle",
+        "square",
+        "circle",
+        "square"
+      ],
+      "answer": "circle"
+    },
+    {
+      "id": "pattern-easy-2",
+      "difficulty": "easy",
+      "kind": "pattern",
+      "pattern": [
+        "star",
+        "star",
+        "diamond",
+        "star",
+        "star"
+      ],
+      "answer": "diamond"
+    },
+    {
+      "id": "pattern-easy-3",
+      "difficulty": "easy",
+      "kind": "pattern",
+      "pattern": [
+        "triangle",
+        "circle",
+        "triangle",
+        "circle"
+      ],
+      "answer": "triangle"
+    },
+    {
+      "id": "find-medium-circle",
+      "difficulty": "medium",
+      "kind": "find",
+      "shape": "circle"
+    },
+    {
+      "id": "find-medium-triangle",
+      "difficulty": "medium",
+      "kind": "find",
+      "shape": "triangle"
+    },
+    {
+      "id": "find-medium-square",
+      "difficulty": "medium",
+      "kind": "find",
+      "shape": "square"
+    },
+    {
+      "id": "find-medium-star",
+      "difficulty": "medium",
+      "kind": "find",
+      "shape": "star"
+    },
+    {
+      "id": "find-medium-diamond",
+      "difficulty": "medium",
+      "kind": "find",
+      "shape": "diamond"
+    },
+    {
+      "id": "match-medium-circle",
+      "difficulty": "medium",
+      "kind": "match",
+      "shape": "circle"
+    },
+    {
+      "id": "match-medium-square",
+      "difficulty": "medium",
+      "kind": "match",
+      "shape": "square"
+    },
+    {
+      "id": "match-medium-star",
+      "difficulty": "medium",
+      "kind": "match",
+      "shape": "star"
+    },
+    {
+      "id": "match-medium-diamond",
+      "difficulty": "medium",
+      "kind": "match",
+      "shape": "diamond"
+    },
+    {
+      "id": "pattern-medium-1",
+      "difficulty": "medium",
+      "kind": "pattern",
+      "pattern": [
+        "square",
+        "square",
+        "star",
+        "square",
+        "square"
+      ],
+      "answer": "star"
+    },
+    {
+      "id": "pattern-medium-2",
+      "difficulty": "medium",
+      "kind": "pattern",
+      "pattern": [
+        "diamond",
+        "triangle",
+        "diamond",
+        "triangle"
+      ],
+      "answer": "diamond"
+    },
+    {
+      "id": "pattern-medium-3",
+      "difficulty": "medium",
+      "kind": "pattern",
+      "pattern": [
+        "circle",
+        "triangle",
+        "square",
+        "circle",
+        "triangle"
+      ],
+      "answer": "square"
+    },
+    {
+      "id": "find-hard-circle",
+      "difficulty": "hard",
+      "kind": "find",
+      "shape": "circle"
+    },
+    {
+      "id": "find-hard-triangle",
+      "difficulty": "hard",
+      "kind": "find",
+      "shape": "triangle"
+    },
+    {
+      "id": "find-hard-square",
+      "difficulty": "hard",
+      "kind": "find",
+      "shape": "square"
+    },
+    {
+      "id": "find-hard-star",
+      "difficulty": "hard",
+      "kind": "find",
+      "shape": "star"
+    },
+    {
+      "id": "find-hard-diamond",
+      "difficulty": "hard",
+      "kind": "find",
+      "shape": "diamond"
+    },
+    {
+      "id": "match-hard-triangle",
+      "difficulty": "hard",
+      "kind": "match",
+      "shape": "triangle"
+    },
+    {
+      "id": "match-hard-square",
+      "difficulty": "hard",
+      "kind": "match",
+      "shape": "square"
+    },
+    {
+      "id": "match-hard-star",
+      "difficulty": "hard",
+      "kind": "match",
+      "shape": "star"
+    },
+    {
+      "id": "match-hard-diamond",
+      "difficulty": "hard",
+      "kind": "match",
+      "shape": "diamond"
+    },
+    {
+      "id": "match-hard-circle",
+      "difficulty": "hard",
+      "kind": "match",
+      "shape": "circle"
+    },
+    {
+      "id": "pattern-hard-1",
+      "difficulty": "hard",
+      "kind": "pattern",
+      "pattern": [
+        "star",
+        "diamond",
+        "circle",
+        "star",
+        "diamond",
+        "circle"
+      ],
+      "answer": "star"
+    },
+    {
+      "id": "pattern-hard-2",
+      "difficulty": "hard",
+      "kind": "pattern",
+      "pattern": [
+        "triangle",
+        "triangle",
+        "square",
+        "triangle",
+        "triangle"
+      ],
+      "answer": "square"
+    },
+    {
+      "id": "pattern-hard-3",
+      "difficulty": "hard",
+      "kind": "pattern",
+      "pattern": [
+        "circle",
+        "square",
+        "star",
+        "circle",
+        "square"
+      ],
+      "answer": "star"
+    }
+  ]
+}

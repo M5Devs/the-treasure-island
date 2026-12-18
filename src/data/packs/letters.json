@@ -1,0 +1,293 @@
+{
+  "version": 1,
+  "items": [
+    {
+      "id": "ar-easy-أ",
+      "lang": "ar",
+      "difficulty": "easy",
+      "letter": "أ",
+      "word": "أسد",
+      "emoji": "🦁"
+    },
+    {
+      "id": "ar-easy-ب",
+      "lang": "ar",
+      "difficulty": "easy",
+      "letter": "ب",
+      "word": "بطة",
+      "emoji": "🦆"
+    },
+    {
+      "id": "ar-easy-ت",
+      "lang": "ar",
+      "difficulty": "easy",
+      "letter": "ت",
+      "word": "تفاحة",
+      "emoji": "🍎"
+    },
+    {
+      "id": "ar-easy-ج",
+      "lang": "ar",
+      "difficulty": "easy",
+      "letter": "ج",
+      "word": "جمل",
+      "emoji": "🐪"
+    },
+    {
+      "id": "ar-easy-د",
+      "lang": "ar",
+      "difficulty": "easy",
+      "letter": "د",
+      "word": "دجاجة",
+      "emoji": "🐔"
+    },
+    {
+      "id": "ar-easy-س",
+      "lang": "ar",
+      "difficulty": "easy",
+      "letter": "س",
+      "word": "سمكة",
+      "emoji": "🐟"
+    },
+    {
+      "id": "ar-medium-ش",
+      "lang": "ar",
+      "difficulty": "medium",
+      "letter": "ش",
+      "word": "شمس",
+      "emoji": "☀️"
+    },
+    {
+      "id": "ar-medium-ق",
+      "lang": "ar",
+      "difficulty": "medium",
+      "letter": "ق",
+      "word": "قمر",
+      "emoji": "🌙"
+    },
+    {
+      "id": "ar-medium-ك",
+      "lang": "ar",
+      "difficulty": "medium",
+      "letter": "ك",
+      "word": "كتاب",
+      "emoji": "📖"
+    },
+    {
+      "id": "ar-medium-ل",
+      "lang": "ar",
+      "difficulty": "medium",
+      "letter": "ل",
+      "word": "ليمون",
+      "emoji": "🍋"
+    },
+    {
+      "id": "ar-medium-م",
+      "lang": "ar",
+      "difficulty": "medium",
+      "letter": "م",
+      "word": "موز",
+      "emoji": "🍌"
+    },
+    {
+      "id": "ar-medium-ن",
+      "lang": "ar",
+      "difficulty": "medium",
+      "letter": "ن",
+      "word": "نحلة",
+      "emoji": "🐝"
+    },
+    {
+      "id": "ar-hard-ف",
+      "lang": "ar",
+      "difficulty": "hard",
+      "letter": "ف",
+      "word": "فيل",
+      "emoji": "🐘"
+    },
+    {
+      "id": "ar-hard-ع",
+      "lang": "ar",
+      "difficulty": "hard",
+      "letter": "ع",
+      "word": "عصفور",
+      "emoji": "🐦"
+    },
+    {
+      "id": "ar-hard-ط",
+      "lang": "ar",
+      "difficulty": "hard",
+      "letter": "ط",
+      "word": "طائرة",
+      "emoji": "✈️"
+    },
+    {
+      "id": "ar-hard-ح",
+      "lang": "ar",
+      "difficulty": "hard",
+      "letter": "ح",
+      "word": "حوت",
+      "emoji": "🐋"
+    },
+    {
+      "id": "ar-hard-ز",
+      "lang": "ar",
+      "difficulty": "hard",
+      "letter": "ز",
+      "word": "زرافة",
+      "emoji": "🦒"
+    },
+    {
+      "id": "ar-hard-ر",
+      "lang": "ar",
+      "difficulty": "hard",
+      "letter": "ر",
+      "word": "رمان",
+      "emoji": "🍎"
+    },
+    {
+      "id": "en-easy-A",
+      "lang": "en",
+      "difficulty": "easy",
+      "letter": "A",
+      "word": "Apple",
+      "emoji": "🍎"
+    },
+    {
+      "id": "en-easy-B",
+      "lang": "en",
+      "difficulty": "easy",
+      "letter": "B",
+      "word": "Ball",
+      "emoji": "⚽"
+    },
+    {
+      "id": "en-easy-C",
+      "lang": "en",
+      "difficulty": "easy",
+      "letter": "C",
+      "word": "Cat",
+      "emoji": "🐱"
+    },
+    {
+      "id": "en-easy-D",
+      "lang": "en",
+      "difficulty": "easy",
+      "letter": "D",
+      "word": "Dog",
+      "emoji": "🐶"
+    },
+    {
+      "id": "en-easy-E",
+      "lang": "en",
+      "difficulty": "easy",
+      "letter": "E",
+      "word": "Egg",
+      "emoji": "🥚"
+    },
+    {
+      "id": "en-easy-F",
+      "lang": "en",
+      "difficulty": "easy",
+      "letter": "F",
+      "word": "Fish",
+      "emoji": "🐟"
+    },
+    {
+      "id": "en-medium-G",
+      "lang": "en",
+      "difficulty": "medium",
+      "letter": "G",
+      "word": "Goat",
+      "emoji": "🐐"
+    },
+    {
+      "id": "en-medium-H",
+      "lang": "en",
+      "difficulty": "medium",
+      "letter": "H",
+      "word": "Hat",
+      "emoji": "🎩"
+    },
+    {
+      "id": "en-medium-L",
+      "lang": "en",
+      "difficulty": "medium",
+      "letter": "L",
+      "word": "Lion",
+      "emoji": "🦁"
+    },
+    {
+      "id": "en-medium-M",
+      "lang": "en",
+      "difficulty": "medium",
+      "letter": "M",
+      "word": "Moon",
+      "emoji": "🌙"
+    },
+    {
+      "id": "en-medium-S",
+      "lang": "en",
+      "difficulty": "medium",
+      "letter": "S",
+      "word": "Sun",
+      "emoji": "☀️"
+    },
+    {
+      "id": "en-medium-T",
+      "lang": "en",
+      "difficulty": "medium",
+      "letter": "T",
+      "word": "Tree",
+      "emoji": "🌳"
+    },
+    {
+      "id": "en-hard-B",
+      "lang": "en",
+      "difficulty": "hard",
+      "letter": "B",
+      "word": "Butterfly",
+      "emoji": "🦋"
+    },
+    {
+      "id": "en-hard-C",
+      "lang": "en",
+      "difficulty": "hard",
+      "letter": "C",
+      "word": "Castle",
+      "emoji": "🏰"
+    },
+    {
+      "id": "en-hard-D",
+      "lang": "en",
+      "difficulty": "hard",
+      "letter": "D",
+      "word": "Dolphin",
+      "emoji": "🐬"
+    },
+    {
+      "id": "en-hard-E",
+      "lang": "en",
+      "difficulty": "hard",
+      "letter": "E",
+      "word": "Elephant",
+      "emoji": "🐘"
+    },
+    {
+      "id": "en-hard-P",
+      "lang": "en",
+      "difficulty": "hard",
+      "letter": "P",
+      "word": "Penguin",
+      "emoji": "🐧"
+    },
+    {
+      "id": "en-hard-R",
+      "lang": "en",
+      "difficulty": "hard",
+      "letter": "R",
+      "word": "Rocket",
+      "emoji": "🚀"
+    }
+  ]
+}
