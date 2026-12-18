@@ -12,15 +12,15 @@ export class BootScene extends Phaser.Scene {
   }
 
   private async waitForFonts(): Promise<void> {
-    try {
+    const fonts = (async () => {
       await Promise.all([
         document.fonts.load('700 64px Cairo', 'شمس'),
         document.fonts.load('400 32px Cairo', 'Treasure'),
       ]);
       await document.fonts.ready;
-    } catch {
-      /* fall back to system fonts */
-    }
+    })().catch(() => undefined);
+    // Never let a stalled font request block the game.
+    await Promise.race([fonts, new Promise((resolve) => setTimeout(resolve, 2500))]);
     this.scene.start(SCENE_KEYS.map);
   }
 }

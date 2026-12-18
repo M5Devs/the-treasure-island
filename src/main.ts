@@ -6,6 +6,8 @@ import { MapScene } from './scenes/MapScene';
 import { LettersIsland } from './scenes/LettersIsland';
 import { NumbersIsland } from './scenes/NumbersIsland';
 import { ShapesIsland } from './scenes/ShapesIsland';
+import { WordsIsland } from './scenes/WordsIsland';
+import { RiddlesIsland } from './scenes/RiddlesIsland';
 import { sfx } from './core/audio';
 import { getLang, setLang } from './i18n';
 import { installDebugHook } from './core/debug';
@@ -13,8 +15,12 @@ import { registerSW } from 'virtual:pwa-register';
 
 setLang(getLang());
 
+// `?renderer=canvas` forces the Canvas renderer so the fallback path can be tested.
+const requested = new URLSearchParams(window.location.search).get('renderer');
+const rendererType = requested === 'canvas' ? Phaser.CANVAS : requested === 'webgl' ? Phaser.WEBGL : Phaser.AUTO;
+
 const game = new Phaser.Game({
-  type: Phaser.AUTO,
+  type: rendererType,
   parent: 'game',
   width: DESIGN_WIDTH,
   height: DESIGN_HEIGHT,
@@ -36,7 +42,7 @@ const game = new Phaser.Game({
     roundPixels: false,
     powerPreference: 'high-performance',
   },
-  scene: [BootScene, MapScene, LettersIsland, NumbersIsland, ShapesIsland],
+  scene: [BootScene, MapScene, LettersIsland, NumbersIsland, ShapesIsland, WordsIsland, RiddlesIsland],
 });
 
 installDebugHook(game);

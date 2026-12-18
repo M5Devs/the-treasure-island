@@ -92,7 +92,7 @@ export abstract class StageScene extends Phaser.Scene {
       fill: COLORS.ink,
       fontSize: 22,
       height: 42,
-      paddingX: 24,
+      paddingX: 38,
     });
   }
 
@@ -107,7 +107,7 @@ export abstract class StageScene extends Phaser.Scene {
     this.buildRound();
   }
 
-  protected abstract buildRound(): void;
+  protected buildRound(): void {}
 
   protected showFeedback(message: string, good: boolean): void {
     this.feedback?.destroy();
@@ -151,8 +151,11 @@ export abstract class StageScene extends Phaser.Scene {
         if (isLast) this.goMap();
         else this.scene.restart({ stage: this.stage + 1 });
       },
-      secondaryLabel: t('game.backToMap'),
-      onSecondary: () => this.goMap(),
+      secondaryLabel: isLast ? t('game.playAgain') : t('game.backToMap'),
+      onSecondary: () => {
+        if (isLast) this.scene.restart({ stage: this.stage });
+        else this.goMap();
+      },
     });
   }
 

@@ -24,14 +24,20 @@ A little pirate sails between islands to finish educational challenges and reach
 The game is touch-first for tablets (iPad / Android), also works with a mouse, installs to the
 home screen, and runs fully offline. Its Arabic title is «مغامرة الكنز».
 
-- **Letters Cove** — 8 rounds: pick the letter that starts the example word (Arabic or English).
-- **Numbers Reef** — 6 rounds: count coins and gems; Eastern-Arabic digits in AR, Western in EN.
-- **Shapes Lagoon** — 6 rounds: match circle, triangle, square, star, diamond; every correct
-  answer earns a treasure piece.
+Five islands, three stages each and three difficulty levels — every stage keeps its own stars, so
+the game grows with the child.
+
+- **Letters Cove** (`letters`) — pick the letter that starts the example word.
+- **Numbers Reef** (`numbers`) — count coins and gems; Eastern-Arabic digits in AR, Western in EN.
+- **Shapes Lagoon** (`shapes`) — match circle, triangle, square, star and diamond.
+- **Words Cove** (`words`) — build a word from letter or syllable tiles; stage 3 is a word search.
+- **Riddles Isle** (`riddles`) — read a clue, then tap chunks from a shared pool to spell the answer.
+- **Stages and difficulty** — three stages per island; easy / medium / hard change the number of
+  rounds and the difficulty of the words (`ti.difficulty.v1`).
 - **Map** — animated sea, drifting clouds, seagulls, a dotted sailing route, and a pirate boat
   that glides along a spline and docks beside the selected island.
-- **Progress** — 1–3 stars per island in `localStorage`, islands unlock progressively, and a final
-  chest pulses with a golden halo when all three are complete.
+- **Progress** — 1–3 stars per stage in `localStorage` (`ti.progress.v2`); stages and islands unlock
+  progressively, and the chest pulses with a golden halo when everything is complete.
 
 ## Tech stack
 
@@ -44,7 +50,8 @@ home screen, and runs fully offline. Its Arabic title is «مغامرة الكن
 | Audio | WebAudio API — procedural chimes, no audio files |
 | Art | 100% procedural Phaser `Graphics` — no image assets |
 | Font | Cairo (Arabic + Latin `woff2`) bundled locally, SIL OFL 1.1 |
-| State | `localStorage` — `ti.progress.v1`, `ti.lang.v1`, `ti.muted.v1` |
+| State | `localStorage` — `ti.progress.v2`, `ti.lang.v1`, `ti.muted.v1`, `ti.difficulty.v1` |
+| Content | JSON question packs in `src/data/packs/`, typed in `src/data/schema.ts` |
 | Runtime dependencies | `phaser` only |
 
 ## Run it
@@ -76,66 +83,79 @@ src/
   main.ts                 Phaser bootstrap (1280×720, FIT 16:9, 4 touch pointers)
   config/game.ts          Design size, scene/storage keys, round counts
   i18n/index.ts           AR/EN strings, t(), Eastern-Arabic digits, text styles
+  data/
+    packs/*.json          Question banks: letters, numbers, shapes, words, fathal, wordsearch
+    schema.ts             Typed loaders, language/difficulty filters, seeded shuffling
+    README.md             Field-by-field pack format for contributors
   core/
-    islands.ts            Island registry (names, colours, position, icon)
-    progress.ts           localStorage progress, stars, unlock rules
-    letters.ts            Letter data and example words
-    shapes.ts             Shape outlines
+    islands.ts            Island registry (names, colours, position, icon, boat dock)
+    progress.ts           localStorage progress (3 stages per island), stars, unlock rules
+    settings.ts           Difficulty setting
+    wordsearch.ts         Word-search grid generator
     audio.ts              WebAudio SFX with persisted mute state
-    debug.ts              Tiny debug/test surface (window.__ti)
+    debug.ts              Debug/test surface (window.__ti)
   gfx/                    Canvas-safe procedural art: sea, clouds, gulls, islands,
                           boat, chest, coins, shapes, particles
   ui/                     Theme, chunky cards/buttons, stars, pills, dialogs,
-                          celebration, language and sound toggles
-  scenes/                 BootScene → MapScene → Letters / Numbers / Shapes
+                          celebration, stage selector, language and sound toggles
+  scenes/
+    BootScene, MapScene   Loading and the sailing map
+    StageScene            Shared HUD, scoring, star persistence, celebration
+    QuizScene             Multiple-choice stage loop (letters, numbers, shapes)
+    LettersIsland, NumbersIsland, ShapesIsland
+    WordsIsland           Word assembly + word search
+    RiddlesIsland         Clue boards with a shared chunk pool
 public/icons/             Generated PWA icons (regular + maskable)
 src/assets/fonts/         Local Cairo font + OFL.txt
 ```
+
+## Question packs (content without code)
+
+All exercise content lives in JSON, so teachers and translators can edit it without touching
+TypeScript. The packs are imported at build time and typed in `src/data/schema.ts`:
+
+| Pack | Contents |
+| --- | --- |
+| `letters.json` | 36 letters with example words and emoji |
+| `numbers.json` | counting, missing-number and small sum/difference rounds |
+| `shapes.json` | shape matching, "find the shape" and pattern rounds |
+| `words.json` | 72 words (AR/EN) with curated letter or syllable chunks |
+| `fathal.json` | 18 riddle boards (72 clues) for the riddle island |
+| `wordsearch.json` | 12 themes used by the word-search stage |
+
+Every entry carries `lang` (`ar` / `en`) and `difficulty` (`easy` / `medium` / `hard`), so a pack
+can hold as much or as little as you like. Helpers such as `lettersFor(lang, difficulty)` filter a
+pack, and `pickRounds(pool, count, seed)` shuffles deterministically per stage.
+See [`src/data/README.md`](src/data/README.md) for the exact field list.
+
+**To add questions:** append entries to the JSON pack, run `npm run build` and check the island.
+Nothing else changes — no ids to register, no code to touch.
 
 ## Add a new island (step by step)
 
 Example: a “Colours Forest” island with the id `colors`.
 
-1. **Register the id** in `src/core/progress.ts`:
-
-   ```ts
-   export type IslandId = 'letters' | 'numbers' | 'shapes' | 'colors';
-   export const ISLAND_ORDER: IslandId[] = ['letters', 'numbers', 'shapes', 'colors'];
-   ```
-
-   Add its default record `colors: { stars: 0, plays: 0 }` in `emptyProgress()`.
-   `islandUnlocked()` follows `ISLAND_ORDER`, so the new island unlocks after the previous one.
+1. **Register the id** in `src/core/progress.ts`: add `'colors'` to the `IslandId` union and to
+   `ISLAND_ORDER`, then add `colors: emptyIsland()` in `emptyProgress()`. Each island gets
+   `STAGES_PER_ISLAND` stage records automatically.
 
 2. **Add a scene key** in `src/config/game.ts` (`SCENE_KEYS.colors = 'ColorsIsland'`) and a round
    count in `ROUNDS` (`colors: 6`).
 
-3. **Add the island definition** in `src/core/islands.ts`:
+3. **(Optional) Add a JSON pack** in `src/data/packs/`, type it in `src/data/schema.ts` and add a
+   filter helper such as `colorsFor(difficulty)` — see `src/data/README.md`.
+
+4. **Add the island definition** in `src/core/islands.ts`: id, `nameKey`, `subKey`, `sceneKey`,
+   accent colours, position on the 1280×720 design box, `scale`, `icon`
+   (`'letter' | 'coin' | 'shape' | 'word' | 'riddle'`) and the boat `dock` point.
+
+5. **Add strings** in `src/i18n/index.ts`: extend the `TKey` union and `STRINGS` with Arabic and
+   English text.
+
+6. **Create the scene** `src/scenes/ColorsIsland.ts`. Extend `QuizScene` when the answer is a set of
+   cards, or `StageScene` when you need a custom board:
 
    ```ts
-   {
-     id: 'colors',
-     nameKey: 'island.colors.name',
-     subKey: 'island.colors.sub',
-     sceneKey: SCENE_KEYS.colors,
-     accent: 0xe4572e,
-     accentDark: 0xb03a1b,
-     x: 900,      // inside the 1280×720 design box
-     y: 620,
-     scale: 1,
-     icon: 'shape', // 'letter' | 'coin' | 'shape'
-   }
-   ```
-
-4. **Add strings** in `src/i18n/index.ts`: extend the `TKey` union and `STRINGS` with Arabic and
-   English text (`island.colors.name`, `island.colors.sub`, plus your question/prompt strings).
-
-5. **Create the scene** `src/scenes/ColorsIsland.ts`:
-
-   ```ts
-   import { QuizScene, type QuizCarry } from './QuizScene';
-   import { ROUNDS, SCENE_KEYS } from '../config/game';
-   import { COLORS } from '../ui/theme';
-
    export class ColorsIsland extends QuizScene {
      protected readonly islandId = 'colors' as const;
      protected readonly islandNameKey = 'island.colors.name' as const;
@@ -146,38 +166,29 @@ Example: a “Colours Forest” island with the id `colors`.
        super(SCENE_KEYS.colors); // every scene gets a unique key
      }
 
-     override create(data?: QuizCarry): void {
-       // build the round queue here
-       super.create(data);
-     }
-
      protected buildRound(): void {
        // draw the prompt and the answer cards inside this.roundLayer
        // use new ChunkyCard(...) for interactive cards, then:
        //   if (correct) this.correct(card); else this.wrong(card);
-       // for automated checks: this.data.set('tiAnswer', answerId);
      }
    }
    ```
 
-   `QuizScene` gives you the title pill, back button, language/sound toggles, round counter,
-   progress dots, star bursts, star scoring/persistence, and the celebration overlay.
+   `StageScene` provides the HUD (back, language, sound, stage pill, progress dots), star bursts,
+   scoring, `recordResult()` persistence and the celebration overlay. `QuizScene` adds the
+   multiple-choice round loop, the option cards and the debug hooks.
 
-6. **Register the scene** in `src/main.ts` inside the `scene: [...]` array.
+7. **Register the scene** in `src/main.ts` inside the `scene: [...]` array.
 
-7. **Add a boat dock** in `src/scenes/MapScene.ts`: add a point to `DOCKS` and to the
-   `Phaser.Curves.Spline`, and update `dockT()` with that point’s position on the curve
-   (points are evenly spaced at `i / (n - 1)`). Make sure the dock does not cover the island
-   plaque or its stars.
+8. **Add a boat dock** in `src/scenes/MapScene.ts`: add the point to `DOCKS`, to the
+   `Phaser.Curves.Spline` and to `dockT()` (points are evenly spaced at `i / (n - 1)`). Keep the
+   dock clear of the island plaque and its stage pips.
 
-8. **Verify**: `npm run build`, then check that
-   - the island appears, unlocks after the previous island, and shows saved stars;
-   - the boat sails and docks beside it, revealing the “Let’s play!” button;
-   - every card responds from all four corners (full hit area);
-   - stars persist in `ti.progress.v1` after finishing the rounds.
+9. **Verify**: `npm run build`, then check that the island appears, unlocks after the previous one,
+   shows three stage pips, plays every stage, keeps stars in `ti.progress.v2`, and that each card
+   responds from its corners.
 
-> Tip: reset quickly with the map’s reset button or
-> `localStorage.removeItem('ti.progress.v1')`.
+> Tip: reset quickly with the map’s reset button or `localStorage.removeItem('ti.progress.v2')`.
 
 ## Design rules (important)
 
@@ -191,17 +202,21 @@ Example: a “Colours Forest” island with the id `colors`.
 4. **Fonts**: Cairo is bundled locally in `src/assets/fonts/` (OFL). Use `textStyle()` from `i18n`
    for size, colour and RTL handling.
 5. **Digits**: use `digits()` so Arabic mode shows Eastern-Arabic numerals and English mode Western.
-6. **Storage**: only `ti.progress.v1`, `ti.lang.v1`, `ti.muted.v1`, always wrapped in `try/catch`.
-7. **Multi-touch**: `activePointers: 4` is enabled; never assume a single pointer.
+6. **Storage**: only `ti.progress.v2`, `ti.lang.v1`, `ti.muted.v1`, `ti.difficulty.v1`, always wrapped in `try/catch`.
+7. **Content**: questions live in `src/data/packs/*.json`, never inline in a scene.
+8. **Multi-touch**: `activePointers: 4` is enabled; never assume a single pointer.
 
 ## Testing and verification
 
 - `npm run build` runs `tsc --noEmit` and the Vite build; it must pass with zero errors.
-- Manually verify: AR/EN switching, mute, progress after reload, offline reload (service worker),
-  and 16:9 letterboxing inside a 4:3 window.
-- The debug surface `window.__ti` exposes the active scene, texts and hit targets:
-  `__ti.targets()` lists the interactive widgets and `__ti.hitTestAt(x, y)` reports which widget
-  sits under a point in design space.
+- Add `?renderer=canvas` to the URL to force Phaser's Canvas renderer (WebGL is the default) and
+  confirm the game still looks right without gradients or tints.
+- Verify: AR/EN switching, mute, progress after reload, offline reload (service worker), and 16:9
+  letterboxing inside a 4:3 window. Click every card near its corners — the whole card must react.
+- The debug surface `window.__ti` drives headless checks: `__ti.state()` (scene, stage, round,
+  language, mute, difficulty, stars), `__ti.targets()` (interactive widgets with world bounds),
+  `__ti.texts()`, `__ti.answer()` and `__ti.data(key)` for per-scene test data such as the current
+  word pieces.
 
 ## Install as an app (PWA)
 

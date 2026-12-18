@@ -91,8 +91,9 @@ A board is a small "Fathal Al-Arab" style puzzle: several clues share one pool o
 ```
 
 Boards hold 3 clues on `easy`, 4 on `medium` and 5–6 on `hard`. Every chunk of every clue on a
-board is shuffled into one shared pool, so keep chunk sets visually distinct to avoid ambiguity
-(two identical chunks are fine — the solver removes used tiles from the pool).
+board is shuffled into one shared pool. Chunks are taken out while they sit in a clue and return
+to the pool once that clue is solved, so two identical chunks would still be solvable — but the
+pack generator keeps every chunk unique inside a board to avoid confusing young players.
 
 ## `wordsearch.json`
 

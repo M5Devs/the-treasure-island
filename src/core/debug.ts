@@ -9,6 +9,7 @@ export interface TiDebugState {
   scene: string | null;
   stage: number;
   round: number;
+  total: number;
   lang: string;
   muted: boolean;
   ambient: boolean;
@@ -31,6 +32,7 @@ export interface TiDebugApi {
   texts(): string[];
   answer(): string | null;
   hitTestAt(x: number, y: number): string[];
+  data(key: string): unknown;
 }
 
 declare global {
@@ -46,11 +48,12 @@ export function installDebugHook(game: Phaser.Game): void {
     state(): TiDebugState {
       const scene = game.scene.getScenes(true)[0];
       const progress = loadProgress();
-      const staged = scene as unknown as { stage?: number; roundIndex?: number } | undefined;
+      const staged = scene as unknown as { stage?: number; roundIndex?: number; totalRounds?: number } | undefined;
       return {
         scene: scene ? scene.scene.key : null,
         stage: typeof staged?.stage === 'number' ? staged.stage : 0,
         round: typeof staged?.roundIndex === 'number' ? staged.roundIndex : 0,
+        total: typeof staged?.totalRounds === 'number' ? staged.totalRounds : 0,
         lang: getLang(),
         muted: sfx.isMuted(),
         ambient: sfx.isAmbientOn(),
@@ -86,6 +89,10 @@ export function installDebugHook(game: Phaser.Game): void {
       pointer.position.set(previous.x, previous.y);
       const list = (scene.data.get('hitTargets') as HitTarget[] | undefined) ?? [];
       return list.filter((target) => hits.includes(target.object)).map((target) => target.name);
+    },
+    data(key: string): unknown {
+      const scene = game.scene.getScenes(true)[0];
+      return scene ? scene.data.get(key) : undefined;
     },
     targets(): TiDebugTarget[] {
       const scene = game.scene.getScenes(true)[0];

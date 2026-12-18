@@ -83,10 +83,13 @@ export function createStarCounter(
   total: number,
 ): Phaser.GameObjects.Container {
   const container = scene.add.container(x, y);
-  const text = scene.add
-    .text(22, 0, `${digits(filled)} / ${digits(total)}`, textStyle(22, '#fff6df', { rtl: false }))
-    .setOrigin(0.5);
-  const width = Math.max(126, text.width + 96);
+  // Separate runs keep the reading order stable under the canvas RTL bidi rules.
+  const style = textStyle(22, '#fff6df', { rtl: false });
+  const filledText = scene.add.text(8, 0, digits(filled), style).setOrigin(1, 0.5);
+  const slash = scene.add.text(14, 0, '/', style).setOrigin(0.5);
+  const totalText = scene.add.text(20, 0, digits(total), style).setOrigin(0, 0.5);
+  const textWidth = filledText.width + slash.width + totalText.width + 18;
+  const width = Math.max(126, textWidth + 96);
   const height = 46;
   const g = scene.add.graphics();
   g.fillStyle(0x04121f, 0.25);
@@ -99,7 +102,7 @@ export function createStarCounter(
   const star = scene.add.graphics();
   drawStar(star, -width / 2 + 32, 0, 15, true);
   container.add(star);
-  container.add(text);
+  container.add([filledText, slash, totalText]);
   container.setData('width', width);
   return container;
 }
