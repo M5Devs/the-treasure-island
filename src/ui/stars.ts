@@ -1,0 +1,74 @@
+import Phaser from 'phaser';
+import { COLORS, shade } from './theme';
+
+export function starPoints(cx: number, cy: number, outer: number, inner = outer * 0.45): Phaser.Geom.Point[] {
+  const points: Phaser.Geom.Point[] = [];
+  for (let i = 0; i < 10; i += 1) {
+    const angle = (i / 10) * Math.PI * 2 - Math.PI / 2;
+    const r = i % 2 === 0 ? outer : inner;
+    points.push(new Phaser.Geom.Point(cx + Math.cos(angle) * r, cy + Math.sin(angle) * r));
+  }
+  return points;
+}
+
+export function drawStar(
+  g: Phaser.GameObjects.Graphics,
+  x: number,
+  y: number,
+  size: number,
+  filled: boolean,
+): void {
+  const fill = filled ? COLORS.gold : COLORS.grey;
+  const dark = filled ? COLORS.goldDark : COLORS.greyDark;
+  g.fillStyle(0x04121f, 0.2);
+  g.fillPoints(starPoints(x + 1, y + 3, size), true);
+  g.fillStyle(dark, 1);
+  g.fillPoints(starPoints(x, y, size), true);
+  g.fillStyle(fill, 1);
+  g.fillPoints(starPoints(x, y - 1.5, size * 0.9), true);
+  if (filled) {
+    g.fillStyle(COLORS.goldLight, 0.9);
+    g.fillPoints(starPoints(x - size * 0.14, y - size * 0.22, size * 0.42), true);
+  } else {
+    g.fillStyle(shade(COLORS.greyLight, 0.25), 0.8);
+    g.fillPoints(starPoints(x - size * 0.14, y - size * 0.22, size * 0.4), true);
+  }
+}
+
+export function createStarRow(
+  scene: Phaser.Scene,
+  filled: number,
+  total = 3,
+  size = 24,
+  gap = 8,
+  animate = false,
+): Phaser.GameObjects.Container {
+  const container = scene.add.container(0, 0);
+  const width = total * (size * 2) + (total - 1) * gap;
+  let x = -width / 2 + size;
+  for (let i = 0; i < total; i += 1) {
+    const g = scene.add.graphics();
+    drawStar(g, x, 0, size, i < filled);
+    container.add(g);
+    if (animate && i < filled) {
+      g.setScale(0);
+      scene.tweens.add({
+        targets: g,
+        scaleX: 1,
+        scaleY: 1,
+        duration: 320,
+        delay: 220 + i * 220,
+        ease: 'Back.Out',
+      });
+      scene.tweens.add({
+        targets: g,
+        angle: 360,
+        duration: 700,
+        delay: 220 + i * 220,
+        ease: 'Cubic.Out',
+      });
+    }
+    x += size * 2 + gap;
+  }
+  return container;
+}

@@ -1,0 +1,24 @@
+{
+  "name": "the-treasure-island",
+  "private": true,
+  "version": "1.0.0",
+  "description": "The Treasure Island — a bilingual (AR/EN) educational 2D game for kids, built with Phaser 3 + TypeScript + Vite.",
+  "license": "GPL-3.0-or-later",
+  "type": "module",
+  "scripts": {
+    "dev": "vite",
+    "build": "tsc --noEmit && vite build",
+    "preview": "vite preview",
+    "icons": "node scripts/gen-icons.mjs",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "phaser": "^3.90.0"
+  },
+  "devDependencies": {
+    "@fontsource/cairo": "^5.2.5",
+    "typescript": "^5.9.3",
+    "vite": "^7.1.12",
+    "vite-plugin-pwa": "^1.1.0"
+  }
+}
