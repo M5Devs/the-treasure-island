@@ -27,7 +27,7 @@ export default defineConfig({
         name: 'The Treasure Island — مغامرة الكنز',
         short_name: 'Treasure Island',
         description:
-          'A bilingual (Arabic/English) educational adventure for kids: letters, numbers and shapes.',
+          'A bilingual (Arabic/English) educational adventure for kids: letters, numbers, shapes, words and riddles, in three stages and three difficulty levels.',
         lang: 'ar',
         dir: 'rtl',
         start_url: './index.html',

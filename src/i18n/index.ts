@@ -148,7 +148,7 @@ const STRINGS: Dict = {
   'app.title': { ar: 'مغامرة الكنز', en: 'The Treasure Island' },
   'app.subtitle': { ar: 'القرصان الصغير', en: 'The Little Pirate' },
   'app.tapToStart': { ar: 'المس للبدء', en: 'Tap to start' },
-  'app.tagline': { ar: 'حروف و أرقام و أشكال', en: 'Letters · Numbers · Shapes' },
+  'app.tagline': { ar: 'حروف · أرقام · أشكال · كلمات · ألغاز', en: 'Letters · Numbers · Shapes · Words · Riddles' },
   'map.hint': { ar: 'اختر جزيرة لتبدأ المغامرة', en: 'Choose an island to start the adventure' },
   'map.reset': { ar: 'تصفير التقدم', en: 'Reset progress' },
   'map.resetTitle': { ar: 'تصفير التقدم؟', en: 'Reset progress?' },

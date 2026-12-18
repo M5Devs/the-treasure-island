@@ -151,16 +151,16 @@ export class MapScene extends Phaser.Scene {
 
     const plaque = this.add.graphics();
     plaque.fillStyle(0x04121f, 0.28);
-    plaque.fillRoundedRect(-158, 92, 316, 58, 18);
+    plaque.fillRoundedRect(-158, 67, 316, 58, 18);
     plaque.fillStyle(COLORS.woodDark, 1);
-    plaque.fillRoundedRect(-156, 88, 312, 58, 18);
+    plaque.fillRoundedRect(-156, 63, 312, 58, 18);
     plaque.fillStyle(COLORS.wood, 1);
-    plaque.fillRoundedRect(-151, 85, 302, 52, 15);
+    plaque.fillRoundedRect(-151, 60, 302, 52, 15);
     plaque.fillStyle(COLORS.woodLight, 0.6);
-    plaque.fillRoundedRect(-138, 91, 276, 12, 6);
+    plaque.fillRoundedRect(-138, 66, 276, 12, 6);
     container.add(plaque);
 
-    const name = this.add.text(0, 112, t(def.nameKey), textStyle(26, hex(COLORS.cream))).setOrigin(0.5);
+    const name = this.add.text(0, 87, t(def.nameKey), textStyle(26, hex(COLORS.cream))).setOrigin(0.5);
     container.add(name);
 
     if (unlocked) {
@@ -403,16 +403,16 @@ export class MapScene extends Phaser.Scene {
   private buildHud(): void {
     const sign = this.add.graphics().setDepth(80);
     sign.fillStyle(0x04121f, 0.3);
-    sign.fillRoundedRect(-274, -44, 548, 108, 26);
+    sign.fillRoundedRect(-228, -44, 456, 108, 26);
     sign.fillStyle(COLORS.woodDark, 1);
-    sign.fillRoundedRect(-270, -48, 540, 108, 26);
+    sign.fillRoundedRect(-224, -48, 448, 108, 26);
     sign.fillStyle(COLORS.wood, 1);
-    sign.fillRoundedRect(-264, -52, 528, 100, 22);
+    sign.fillRoundedRect(-219, -52, 438, 100, 22);
     sign.fillStyle(COLORS.woodLight, 0.5);
-    sign.fillRoundedRect(-244, -44, 488, 14, 7);
+    sign.fillRoundedRect(-202, -44, 404, 14, 7);
     sign.setPosition(DESIGN_WIDTH / 2, 62);
     this.add
-      .text(DESIGN_WIDTH / 2, 44, t('app.title'), textStyle(40, '#fff6df'))
+      .text(DESIGN_WIDTH / 2, 46, t('app.title'), textStyle(36, '#fff6df'))
       .setOrigin(0.5)
       .setDepth(81);
     this.add
@@ -441,7 +441,7 @@ export class MapScene extends Phaser.Scene {
     createLanguageButton(this, DESIGN_WIDTH - 64, 62, () => this.scene.restart()).setDepth(90);
     createSoundButton(this, DESIGN_WIDTH - 146, 62).setDepth(90);
 
-    createStarCounter(this, 316, 62, totalStars(this.progress), maxTotalStars()).setDepth(90);
+    createStarCounter(this, 286, 62, totalStars(this.progress), maxTotalStars()).setDepth(90);
 
     this.showHint();
   }
