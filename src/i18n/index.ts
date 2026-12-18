@@ -26,6 +26,7 @@ export type TKey =
   | 'map.treasureHint'
   | 'map.settings'
   | 'map.stages'
+  | 'map.comingSoon'
   | 'island.letters.name'
   | 'island.letters.sub'
   | 'island.numbers.name'
@@ -170,6 +171,7 @@ const STRINGS: Dict = {
   'map.treasureHint': { ar: 'الكنز مغلق', en: 'The chest is locked' },
   'map.settings': { ar: 'الإعدادات', en: 'Settings' },
   'map.stages': { ar: 'المراحل', en: 'Stages' },
+  'map.comingSoon': { ar: 'هذه الجزيرة قادمة قريباً', en: 'This island is coming soon' },
   'island.letters.name': { ar: 'خليج الحروف', en: 'Letters Cove' },
   'island.letters.sub': { ar: 'تعرّف على الحروف', en: 'Meet the letters' },
   'island.numbers.name': { ar: 'شعاب الأرقام', en: 'Numbers Reef' },

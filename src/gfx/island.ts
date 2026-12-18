@@ -5,7 +5,7 @@ export interface IslandArtOptions {
   accent: number;
   accentDark: number;
   locked?: boolean;
-  icon: 'letter' | 'coin' | 'shape';
+  icon: 'letter' | 'coin' | 'shape' | 'word' | 'riddle';
   glyph?: string;
 }
 
@@ -155,7 +155,7 @@ export function createIslandArt(scene: Phaser.Scene, opts: IslandArtOptions): Ph
     g.fillCircle(badgeX, badgeY, 12);
     g.fillStyle(COLORS.goldDark, 1);
     g.fillCircle(badgeX, badgeY, 5);
-  } else {
+  } else if (opts.icon === 'shape') {
     const points: Phaser.Geom.Point[] = [];
     for (let i = 0; i < 10; i += 1) {
       const angle = (i / 10) * Math.PI * 2 - Math.PI / 2;
@@ -164,6 +164,28 @@ export function createIslandArt(scene: Phaser.Scene, opts: IslandArtOptions): Ph
     }
     g.fillStyle(COLORS.goldLight, 1);
     g.fillPoints(points, true);
+  } else if (opts.icon === 'word') {
+    g.fillStyle(COLORS.cream, 1);
+    g.fillRoundedRect(badgeX - 20, badgeY - 14, 40, 30, 5);
+    g.fillStyle(COLORS.goldLight, 1);
+    g.fillRoundedRect(badgeX - 17, badgeY - 11, 15, 24, 3);
+    g.fillStyle(0xffffff, 1);
+    g.fillRoundedRect(badgeX + 2, badgeY - 11, 15, 24, 3);
+    g.lineStyle(2, COLORS.woodDark, 0.55);
+    g.lineBetween(badgeX - 13, badgeY - 5, badgeX - 6, badgeY - 5);
+    g.lineBetween(badgeX - 13, badgeY + 1, badgeX - 6, badgeY + 1);
+    g.lineBetween(badgeX + 6, badgeY - 5, badgeX + 13, badgeY - 5);
+    g.lineBetween(badgeX + 6, badgeY + 1, badgeX + 13, badgeY + 1);
+  } else {
+    const mark = scene.add
+      .text(badgeX, badgeY - 2, '؟', {
+        fontFamily: "'Cairo', system-ui, sans-serif",
+        fontSize: '40px',
+        fontStyle: '700',
+        color: '#ffffff',
+      })
+      .setOrigin(0.5);
+    container.add(mark);
   }
 
   if (locked) {

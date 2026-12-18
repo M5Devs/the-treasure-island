@@ -80,6 +80,15 @@
       "index": 1
     },
     {
+      "id": "missing-easy-5",
+      "difficulty": "easy",
+      "kind": "missing",
+      "start": 3,
+      "step": 1,
+      "length": 5,
+      "index": 3
+    },
+    {
       "id": "add-easy-1",
       "difficulty": "easy",
       "kind": "add",
@@ -99,6 +108,20 @@
       "kind": "add",
       "a": 2,
       "b": 2
+    },
+    {
+      "id": "add-easy-4",
+      "difficulty": "easy",
+      "kind": "add",
+      "a": 1,
+      "b": 2
+    },
+    {
+      "id": "add-easy-5",
+      "difficulty": "easy",
+      "kind": "add",
+      "a": 3,
+      "b": 1
     },
     {
       "id": "count-medium-1",
@@ -156,6 +179,24 @@
       "index": 4
     },
     {
+      "id": "missing-medium-4",
+      "difficulty": "medium",
+      "kind": "missing",
+      "start": 4,
+      "step": 2,
+      "length": 5,
+      "index": 1
+    },
+    {
+      "id": "missing-medium-5",
+      "difficulty": "medium",
+      "kind": "missing",
+      "start": 12,
+      "step": 2,
+      "length": 5,
+      "index": 3
+    },
+    {
       "id": "add-medium-1",
       "difficulty": "medium",
       "kind": "add",
@@ -177,6 +218,13 @@
       "b": 4
     },
     {
+      "id": "add-medium-4",
+      "difficulty": "medium",
+      "kind": "add",
+      "a": 2,
+      "b": 3
+    },
+    {
       "id": "sub-medium-1",
       "difficulty": "medium",
       "kind": "sub",
@@ -189,6 +237,13 @@
       "kind": "sub",
       "a": 7,
       "b": 3
+    },
+    {
+      "id": "sub-medium-3",
+      "difficulty": "medium",
+      "kind": "sub",
+      "a": 6,
+      "b": 1
     },
     {
       "id": "count-hard-1",
@@ -237,6 +292,24 @@
       "step": 2,
       "length": 5,
       "index": 4
+    },
+    {
+      "id": "missing-hard-4",
+      "difficulty": "hard",
+      "kind": "missing",
+      "start": 7,
+      "step": 2,
+      "length": 5,
+      "index": 2
+    },
+    {
+      "id": "missing-hard-5",
+      "difficulty": "hard",
+      "kind": "missing",
+      "start": 9,
+      "step": 1,
+      "length": 5,
+      "index": 3
     },
     {
       "id": "add-hard-1",

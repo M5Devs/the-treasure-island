@@ -7,6 +7,8 @@ import type { HitTarget } from '../ui/hitTargets';
 
 export interface TiDebugState {
   scene: string | null;
+  stage: number;
+  round: number;
   lang: string;
   muted: boolean;
   ambient: boolean;
@@ -34,16 +36,21 @@ export interface TiDebugApi {
 declare global {
   interface Window {
     __ti?: TiDebugApi;
+    __tiGame?: Phaser.Game;
   }
 }
 
 export function installDebugHook(game: Phaser.Game): void {
+  window.__tiGame = game;
   window.__ti = {
     state(): TiDebugState {
       const scene = game.scene.getScenes(true)[0];
       const progress = loadProgress();
+      const staged = scene as unknown as { stage?: number; roundIndex?: number } | undefined;
       return {
         scene: scene ? scene.scene.key : null,
+        stage: typeof staged?.stage === 'number' ? staged.stage : 0,
+        round: typeof staged?.roundIndex === 'number' ? staged.roundIndex : 0,
         lang: getLang(),
         muted: sfx.isMuted(),
         ambient: sfx.isAmbientOn(),

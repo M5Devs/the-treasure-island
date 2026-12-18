@@ -93,6 +93,31 @@
       "answer": "triangle"
     },
     {
+      "id": "pattern-easy-4",
+      "difficulty": "easy",
+      "kind": "pattern",
+      "pattern": [
+        "diamond",
+        "star",
+        "diamond",
+        "star"
+      ],
+      "answer": "diamond"
+    },
+    {
+      "id": "pattern-easy-5",
+      "difficulty": "easy",
+      "kind": "pattern",
+      "pattern": [
+        "square",
+        "circle",
+        "circle",
+        "square",
+        "circle"
+      ],
+      "answer": "circle"
+    },
+    {
       "id": "find-medium-circle",
       "difficulty": "medium",
       "kind": "find",
@@ -183,6 +208,31 @@
         "triangle"
       ],
       "answer": "square"
+    },
+    {
+      "id": "pattern-medium-4",
+      "difficulty": "medium",
+      "kind": "pattern",
+      "pattern": [
+        "star",
+        "square",
+        "star",
+        "square"
+      ],
+      "answer": "star"
+    },
+    {
+      "id": "pattern-medium-5",
+      "difficulty": "medium",
+      "kind": "pattern",
+      "pattern": [
+        "diamond",
+        "diamond",
+        "circle",
+        "diamond",
+        "diamond"
+      ],
+      "answer": "circle"
     },
     {
       "id": "find-hard-circle",
@@ -283,6 +333,32 @@
         "square"
       ],
       "answer": "star"
+    },
+    {
+      "id": "pattern-hard-4",
+      "difficulty": "hard",
+      "kind": "pattern",
+      "pattern": [
+        "diamond",
+        "circle",
+        "square",
+        "diamond",
+        "circle"
+      ],
+      "answer": "square"
+    },
+    {
+      "id": "pattern-hard-5",
+      "difficulty": "hard",
+      "kind": "pattern",
+      "pattern": [
+        "star",
+        "circle",
+        "star",
+        "circle",
+        "star"
+      ],
+      "answer": "circle"
     }
   ]
 }

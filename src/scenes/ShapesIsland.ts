@@ -1,10 +1,12 @@
 import Phaser from 'phaser';
 import { DESIGN_WIDTH, ROUNDS, SCENE_KEYS } from '../config/game';
-import { QuizScene, type QuizCarry } from './QuizScene';
+import { QuizScene } from './QuizScene';
+import { pickRounds, shapesFor, type ShapeEntry } from '../data/schema';
 import { SHAPES, type ShapeId } from '../core/shapes';
 import { createShapeArt } from '../gfx/shapes';
 import { ChunkyCard } from '../ui/card';
 import { COLORS, hex } from '../ui/theme';
+import { choiceCount, getDifficulty, roundsFor } from '../core/settings';
 import { t, textStyle, type TKey } from '../i18n';
 
 const SHAPE_COLORS: Record<ShapeId, number> = {
@@ -18,100 +20,131 @@ const SHAPE_COLORS: Record<ShapeId, number> = {
 export class ShapesIsland extends QuizScene {
   protected readonly islandId = 'shapes' as const;
   protected readonly islandNameKey = 'island.shapes.name' as const;
-  protected readonly totalRounds = ROUNDS.shapes;
   protected readonly accent = COLORS.purple;
 
-  private queue: ShapeId[] = [];
-  private piecesGfx?: Phaser.GameObjects.Graphics;
+  private queue: ShapeEntry[] = [];
 
   constructor() {
     super(SCENE_KEYS.shapes);
   }
 
-  override create(data?: QuizCarry): void {
-    this.queue = Phaser.Utils.Array.Shuffle([...SHAPES, ...SHAPES]).slice(0, this.totalRounds);
+  protected override prepare(): void {
+    const difficulty = getDifficulty();
+    const all = shapesFor(difficulty);
+    const kind = this.stage === 1 ? 'match' : this.stage === 2 ? 'find' : 'pattern';
+    const pool = all.filter((item) => item.kind === kind);
+    const fallback = pool.length > 0 ? pool : all;
+    this.queue = pickRounds(fallback, Math.min(roundsFor(ROUNDS.shapes), fallback.length), `shapes-${this.stage}-${difficulty}`);
     this.feedbackY = 452;
-    this.piecesGfx = undefined;
-    super.create(data);
   }
 
-  protected override updateHud(): void {
-    super.updateHud();
-    this.drawPieces();
+  protected get totalRounds(): number {
+    return Math.max(1, this.queue.length);
   }
 
-  private drawPieces(): void {
-    if (!this.piecesGfx) {
-      this.piecesGfx = this.add.graphics().setDepth(5);
-      this.add
-        .text(DESIGN_WIDTH / 2, 316, t('game.treasurePieces'), textStyle(18, '#dff0f7'))
-        .setOrigin(0.5)
-        .setDepth(5);
-    }
-    const g = this.piecesGfx;
-    g.clear();
-    const gap = 40;
-    const startX = DESIGN_WIDTH / 2 - ((this.totalRounds - 1) * gap) / 2;
-    for (let i = 0; i < this.totalRounds; i += 1) {
-      const x = startX + i * gap;
-      const y = 352;
-      const filled = i < this.roundIndex;
-      g.fillStyle(filled ? COLORS.gold : COLORS.inkSoft, filled ? 1 : 0.5);
-      g.fillPoints(
-        [
-          new Phaser.Geom.Point(x, y - 13),
-          new Phaser.Geom.Point(x + 11, y),
-          new Phaser.Geom.Point(x, y + 13),
-          new Phaser.Geom.Point(x - 11, y),
-        ],
-        true,
-      );
-      if (filled) {
-        g.fillStyle(COLORS.goldLight, 0.9);
-        g.fillTriangle(x, y - 11, x + 7, y, x, y + 2);
-      }
-    }
+  protected override buildRound(): void {
+    const index = Math.min(this.roundIndex, this.queue.length - 1);
+    const item = this.queue[index];
+    if (!item) return;
+    if (item.kind === 'pattern') this.buildPattern(item);
+    else if (item.kind === 'match') this.buildMatch(item);
+    else this.buildFind(item);
   }
 
-  protected buildRound(): void {
-    const target = this.queue[this.roundIndex] ?? 'circle';
-    const nameKey = `shape.${target}` as TKey;
-    this.data.set('tiAnswer', target);
+  private shapeName(shape: ShapeId): string {
+    return t(`shape.${shape}` as TKey);
+  }
 
-    const panel = this.makePromptPanel(t('game.findShape', { shape: t(nameKey) }), 240);
-    const preview = createShapeArt(this, target, 42, SHAPE_COLORS[target]);
-    preview.setPosition(390, -4);
+  private buildMatch(item: ShapeEntry): void {
+    this.data.set('tiAnswer', item.shape);
+    this.makePromptPanel(t('game.matchShape'), 190);
+
+    const reference = new ChunkyCard(this, {
+      x: DESIGN_WIDTH / 2,
+      y: 336,
+      width: 260,
+      height: 210,
+      fill: COLORS.cream,
+      interactive: false,
+      track: false,
+    });
+    const art = createShapeArt(this, item.shape, 64, SHAPE_COLORS[item.shape]);
+    reference.content.add(art);
+    this.roundLayer.add(reference);
+
+    this.layoutShapeOptions(item.shape, 572);
+  }
+
+  private buildFind(item: ShapeEntry): void {
+    this.data.set('tiAnswer', item.shape);
+    const panel = this.makePromptPanel(t('game.findShape', { shape: this.shapeName(item.shape) }), 210);
+    const preview = createShapeArt(this, item.shape, 38, SHAPE_COLORS[item.shape]);
+    preview.setPosition(400, -4);
     panel.content.add(preview);
 
-    const others = Phaser.Utils.Array.Shuffle(SHAPES.filter((shape) => shape !== target)).slice(0, 2);
-    const options = Phaser.Utils.Array.Shuffle([target, ...others]);
-    const xs = [-240, 0, 240];
+    this.layoutShapeOptions(item.shape, 566);
+  }
+
+  private buildPattern(item: ShapeEntry): void {
+    const answer = item.answer ?? item.pattern?.[0] ?? 'circle';
+    this.data.set('tiAnswer', answer);
+    this.makePromptPanel(t('game.patternPrompt'), 186);
+
+    const pattern = item.pattern ?? [answer];
+    const step = 96;
+    const total = pattern.length + 1;
+    const startX = DESIGN_WIDTH / 2 - ((total - 1) * step) / 2;
+
+    pattern.forEach((shape, index) => {
+      const art = createShapeArt(this, shape, 34, SHAPE_COLORS[shape]);
+      art.setPosition(startX + index * step, 342);
+      this.roundLayer.add(art);
+    });
+
+    const question = new ChunkyCard(this, {
+      x: startX + pattern.length * step,
+      y: 342,
+      width: 82,
+      height: 82,
+      fill: COLORS.gold,
+      interactive: false,
+      track: false,
+      name: 'pattern:next',
+    });
+    const mark = this.add.text(0, -4, '؟', textStyle(46, hex(COLORS.ink))).setOrigin(0.5);
+    question.content.add(mark);
+    this.roundLayer.add(question);
+
+    this.layoutShapeOptions(answer, 560);
+  }
+
+  private layoutShapeOptions(correct: ShapeId, y: number): void {
+    const others = Phaser.Utils.Array.Shuffle(SHAPES.filter((shape) => shape !== correct)).slice(0, choiceCount() - 1);
+    const options = Phaser.Utils.Array.Shuffle([correct, ...others]);
+    const spacing = 190;
+    const startX = DESIGN_WIDTH / 2 - ((options.length - 1) * spacing) / 2;
 
     options.forEach((option, index) => {
       const card = new ChunkyCard(this, {
-        x: DESIGN_WIDTH / 2 + xs[index],
-        y: 572,
-        width: 176,
-        height: 176,
+        x: startX + index * spacing,
+        y,
+        width: 158,
+        height: 158,
         fill: COLORS.cream,
         name: `answer:${option}`,
         onClick: () => {
-          if (option === target) this.correct(card);
+          if (option === correct) this.correct(card);
           else this.wrong(card);
         },
       });
-      const art = createShapeArt(this, option, 52, SHAPE_COLORS[option]);
+      const art = createShapeArt(this, option, 46, SHAPE_COLORS[option]);
       art.setPosition(0, -14);
       const label = this.add
-        .text(0, 62, t(`shape.${option}` as TKey), textStyle(20, hex(COLORS.inkSoft)))
+        .text(0, 56, this.shapeName(option), textStyle(17, hex(COLORS.inkSoft)))
         .setOrigin(0.5);
       card.content.add([art, label]);
       this.answerCards.push(card);
       this.roundLayer.add(card);
     });
-  }
-
-  protected override extraSubtitle(): string {
-    return t('game.pieceEarned');
   }
 }

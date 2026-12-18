@@ -7,21 +7,23 @@ import { createIslandArt } from '../gfx/island';
 import { createBoat, sailAlong, type Boat } from '../gfx/boat';
 import { createChest, createTreasureHalo } from '../gfx/chest';
 import { confettiRain, starBurst } from '../gfx/particles';
-import { ChunkyCard } from '../ui/card';
-import { makeButton, makeIconButton } from '../ui/button';
+import { makeIconButton } from '../ui/button';
 import { makePill } from '../ui/pill';
 import { createStarCounter, createStarRow } from '../ui/stars';
 import { createLanguageButton, createSoundButton } from '../ui/toggles';
 import { openDialog, showToast } from '../ui/dialog';
 import { openSettings } from '../ui/settings';
+import { openStageSelector } from '../ui/stageSelect';
 import { celebrate } from '../ui/celebration';
 import { trackHitTarget } from '../ui/hitTargets';
 import { COLORS, hex } from '../ui/theme';
-import { ISLANDS, TREASURE_POS, type IslandDef } from '../core/islands';
+import { ISLANDS, TREASURE_POS, islandById, type IslandDef } from '../core/islands';
 import {
   allIslandsComplete,
+  islandStagesComplete,
   islandUnlocked,
   loadProgress,
+  maxTotalStars,
   resetProgress,
   totalStars,
   type IslandId,
@@ -36,12 +38,6 @@ interface IslandNode {
   ring: Phaser.GameObjects.Graphics;
 }
 
-const DOCKS: Record<IslandId, { x: number; y: number }> = {
-  letters: { x: 474, y: 536 },
-  numbers: { x: 826, y: 340 },
-  shapes: { x: 1178, y: 532 },
-};
-
 const BAR_Y = DESIGN_HEIGHT - 72;
 
 export class MapScene extends Phaser.Scene {
@@ -52,7 +48,6 @@ export class MapScene extends Phaser.Scene {
   private boatT = 0;
   private sailTween?: Phaser.Tweens.Tween;
   private selected: IslandDef | null = null;
-  private playBar?: ChunkyCard;
   private hintPill?: Phaser.GameObjects.Container;
   private nodes: IslandNode[] = [];
   private chestOpened = false;
@@ -64,7 +59,6 @@ export class MapScene extends Phaser.Scene {
   create(): void {
     this.progress = loadProgress();
     this.selected = null;
-    this.playBar = undefined;
     this.hintPill = undefined;
     this.nodes = [];
     this.sailTween = undefined;
@@ -75,13 +69,7 @@ export class MapScene extends Phaser.Scene {
     createSeagulls(this, 3);
     this.cameras.main.fadeIn(260, 4, 18, 31);
 
-    this.route = new Phaser.Curves.Spline([
-      new Phaser.Math.Vector2(DOCKS.letters.x, DOCKS.letters.y),
-      new Phaser.Math.Vector2(566, 432),
-      new Phaser.Math.Vector2(DOCKS.numbers.x, DOCKS.numbers.y),
-      new Phaser.Math.Vector2(1004, 414),
-      new Phaser.Math.Vector2(DOCKS.shapes.x, DOCKS.shapes.y),
-    ]);
+    this.route = this.buildRoute();
     this.drawRoute();
 
     ISLANDS.forEach((def) => this.nodes.push(this.createIslandNode(def)));
@@ -101,15 +89,23 @@ export class MapScene extends Phaser.Scene {
     this.sea.update(time, delta);
   }
 
+  private buildRoute(): Phaser.Curves.Spline {
+    const points: Phaser.Math.Vector2[] = [];
+    ISLANDS.forEach((def, index) => {
+      if (index > 0) {
+        const prev = ISLANDS[index - 1].dock;
+        const midX = (prev.x + def.dock.x) / 2 + (index % 2 === 0 ? -46 : 46);
+        const midY = (prev.y + def.dock.y) / 2 + 26;
+        points.push(new Phaser.Math.Vector2(midX, midY));
+      }
+      points.push(new Phaser.Math.Vector2(def.dock.x, def.dock.y));
+    });
+    return new Phaser.Curves.Spline(points);
+  }
+
   private dockT(id: IslandId): number {
-    switch (id) {
-      case 'letters':
-        return 0;
-      case 'numbers':
-        return 0.5;
-      default:
-        return 1;
-    }
+    const index = ISLANDS.findIndex((island) => island.id === id);
+    return index < 0 ? 0 : index / (ISLANDS.length - 1);
   }
 
   private placeBoatAt(t: number): void {
@@ -122,7 +118,7 @@ export class MapScene extends Phaser.Scene {
 
   private drawRoute(): void {
     const g = this.add.graphics().setDepth(1);
-    const points = this.route.getPoints(200);
+    const points = this.route.getPoints(240);
     points.forEach((point, index) => {
       if (index % 2 === 0) {
         g.fillStyle(COLORS.cream, index % 6 === 0 ? 0.5 : 0.28);
@@ -132,8 +128,7 @@ export class MapScene extends Phaser.Scene {
   }
 
   private createIslandNode(def: IslandDef): IslandNode {
-    const unlocked = islandUnlocked(def.id, this.progress);
-    const record = this.progress.islands[def.id];
+    const unlocked = islandUnlocked(this.progress, def.id);
     const container = this.add.container(def.x, def.y).setDepth(10);
 
     const art = createIslandArt(this, {
@@ -148,9 +143,9 @@ export class MapScene extends Phaser.Scene {
 
     const ring = this.add.graphics();
     ring.lineStyle(7, COLORS.goldLight, 0.95);
-    ring.strokeEllipse(0, 42, 356, 116);
+    ring.strokeEllipse(0, 34, 300, 104);
     ring.lineStyle(3, COLORS.gold, 0.5);
-    ring.strokeEllipse(0, 42, 374, 128);
+    ring.strokeEllipse(0, 34, 318, 116);
     ring.setAlpha(0);
     container.add(ring);
 
@@ -165,24 +160,21 @@ export class MapScene extends Phaser.Scene {
     plaque.fillRoundedRect(-138, 91, 276, 12, 6);
     container.add(plaque);
 
-    const name = this.add
-      .text(0, 112, t(def.nameKey), textStyle(26, hex(COLORS.cream)))
-      .setOrigin(0.5);
+    const name = this.add.text(0, 112, t(def.nameKey), textStyle(26, hex(COLORS.cream))).setOrigin(0.5);
     container.add(name);
 
     if (unlocked) {
-      const stars = createStarRow(this, record.stars, 3, 19, 8);
+      const completed = islandStagesComplete(this.progress, def.id);
+      const stars = createStarRow(this, completed, 3, 17, 10);
       stars.setPosition(0, 172);
       container.add(stars);
     } else {
-      const lockText = this.add
-        .text(0, 172, t('map.locked'), textStyle(20, '#dfe9ee'))
-        .setOrigin(0.5);
+      const lockText = this.add.text(0, 172, t('map.locked'), textStyle(20, '#dfe9ee')).setOrigin(0.5);
       container.add(lockText);
     }
 
     const hitWidth = 340;
-    const hitHeight = 340;
+    const hitHeight = 330;
     container.setSize(hitWidth, hitHeight);
     container.setInteractive(
       new Phaser.Geom.Rectangle(0, 0, hitWidth, hitHeight),
@@ -212,27 +204,26 @@ export class MapScene extends Phaser.Scene {
 
     const sand = this.add.graphics();
     sand.fillStyle(0x04121f, 0.22);
-    sand.fillEllipse(0, 58, 210, 44);
+    sand.fillEllipse(0, 58, 190, 40);
     sand.fillStyle(COLORS.sandDark, 1);
-    sand.fillEllipse(0, 46, 200, 46);
+    sand.fillEllipse(0, 46, 180, 42);
     sand.fillStyle(COLORS.sand, 1);
-    sand.fillEllipse(0, 40, 180, 38);
+    sand.fillEllipse(0, 40, 160, 34);
     container.add(sand);
 
-    const chest = createChest(this, { open: this.chestOpened });
+    const chest = createChest(this, { open: this.chestOpened, scale: 0.86 });
     container.add(chest);
 
-    const label = this.add
-      .text(0, 104, t('map.treasure'), textStyle(22, '#ffe9b0'))
-      .setOrigin(0.5);
+    const label = this.add.text(0, 88, t('map.treasure'), textStyle(20, '#ffe9b0')).setOrigin(0.5);
     container.add(label);
 
     if (ready) {
-      const readyPill = makePill(this, 0, 144, t('map.treasureReady'), {
+      const readyPill = makePill(this, 0, 124, t('map.treasureReady'), {
         fill: COLORS.goldDark,
         textColor: '#fff6df',
-        fontSize: 17,
-        height: 36,
+        fontSize: 16,
+        height: 34,
+        paddingX: 16,
       });
       container.add(readyPill);
       this.tweens.add({
@@ -254,35 +245,31 @@ export class MapScene extends Phaser.Scene {
       });
     }
 
-    container.setSize(240, 190);
+    container.setSize(220, 180);
     container.setInteractive(
-      new Phaser.Geom.Rectangle(0, 0, 240, 190),
+      new Phaser.Geom.Rectangle(0, 0, 220, 180),
       Phaser.Geom.Rectangle.Contains,
     );
     if (container.input) container.input.cursor = 'pointer';
     container.on('pointerup', () => this.handleChestClick(container));
-    trackHitTarget(this, 'chest', container, 220, 170);
+    trackHitTarget(this, 'chest', container, 200, 160);
   }
 
   private handleIslandClick(def: IslandDef, container: Phaser.GameObjects.Container): void {
-    if (!islandUnlocked(def.id, this.progress)) {
+    if (!islandUnlocked(this.progress, def.id)) {
       sfx.play('wrong');
       this.shake(container);
       showToast(this, t('map.lockedHint'), 'warn');
       return;
     }
-    if (this.selected?.id === def.id && !this.sailTween) {
-      this.startIsland(def);
-      return;
-    }
     this.selectIsland(def);
+    this.openStageSelector(def);
   }
 
   private selectIsland(def: IslandDef): void {
     this.selected = def;
     this.registry.set('ti.selected', def.id);
-    this.hidePlayBar();
-    this.showHint();
+    this.hideHint();
     this.updateRings();
     sfx.play('sail');
     this.tweens.killTweensOf(this.boat.container);
@@ -306,13 +293,21 @@ export class MapScene extends Phaser.Scene {
           duration: 320,
           ease: 'Sine.Out',
         });
-        this.showPlayBar(def);
         sfx.play('pop');
       },
       (value) => {
         this.boatT = value;
       },
     );
+  }
+
+  private openStageSelector(def: IslandDef): void {
+    this.progress = loadProgress();
+    openStageSelector(this, {
+      island: def,
+      progress: this.progress,
+      onPick: (stage) => this.startIsland(def, stage),
+    });
   }
 
   private updateRings(): void {
@@ -352,37 +347,17 @@ export class MapScene extends Phaser.Scene {
     this.hintPill = undefined;
   }
 
-  private showPlayBar(def: IslandDef): void {
-    this.hidePlayBar();
-    this.hideHint();
-    const button = makeButton(this, {
-      x: DESIGN_WIDTH / 2,
-      y: BAR_Y,
-      width: 340,
-      height: 86,
-      label: t('map.play'),
-      fill: COLORS.gold,
-      fontSize: 32,
-      name: `island:play:${def.id}`,
-      onClick: () => this.startIsland(def),
-    });
-    button.setDepth(95);
-    button.setScale(0.4);
-    this.tweens.add({ targets: button, scaleX: 1, scaleY: 1, duration: 280, ease: 'Back.Out' });
-    this.playBar = button;
-  }
-
-  private hidePlayBar(): void {
-    this.playBar?.destroy(true);
-    this.playBar = undefined;
-  }
-
-  private startIsland(def: IslandDef): void {
+  private startIsland(def: IslandDef, stage: number): void {
+    if (!this.scene.manager.keys[def.sceneKey]) {
+      sfx.play('wrong');
+      showToast(this, t('map.comingSoon'), 'warn');
+      return;
+    }
     sfx.play('pop');
-    this.hidePlayBar();
+    this.hideHint();
     this.cameras.main.fadeOut(220, 4, 18, 31);
     this.cameras.main.once(Phaser.Cameras.Scene2D.Events.FADE_OUT_COMPLETE, () => {
-      this.scene.start(def.sceneKey);
+      this.scene.start(def.sceneKey, { stage });
     });
   }
 
@@ -466,8 +441,7 @@ export class MapScene extends Phaser.Scene {
     createLanguageButton(this, DESIGN_WIDTH - 64, 62, () => this.scene.restart()).setDepth(90);
     createSoundButton(this, DESIGN_WIDTH - 146, 62).setDepth(90);
 
-    const starPill = createStarCounter(this, 316, 62, totalStars(this.progress), 9);
-    starPill.setDepth(90);
+    createStarCounter(this, 316, 62, totalStars(this.progress), maxTotalStars()).setDepth(90);
 
     this.showHint();
   }
@@ -503,8 +477,8 @@ export class MapScene extends Phaser.Scene {
   private restoreSelection(): void {
     const saved = this.registry.get('ti.selected') as IslandId | undefined;
     if (!saved) return;
-    const def = ISLANDS.find((island) => island.id === saved);
-    if (!def || !islandUnlocked(def.id, this.progress)) {
+    const def = islandById(saved);
+    if (!def || !islandUnlocked(this.progress, def.id)) {
       this.registry.remove('ti.selected');
       return;
     }
@@ -512,6 +486,5 @@ export class MapScene extends Phaser.Scene {
     this.placeBoatAt(this.dockT(def.id));
     this.boat.container.setRotation(0);
     this.updateRings();
-    this.showPlayBar(def);
   }
 }

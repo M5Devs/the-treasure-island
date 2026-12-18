@@ -84,7 +84,7 @@ export function createStarCounter(
 ): Phaser.GameObjects.Container {
   const container = scene.add.container(x, y);
   const text = scene.add
-    .text(22, 0, `${digits(filled)} / ${digits(total)}`, textStyle(22, '#fff6df'))
+    .text(22, 0, `${digits(filled)} / ${digits(total)}`, textStyle(22, '#fff6df', { rtl: false }))
     .setOrigin(0.5);
   const width = Math.max(126, text.width + 96);
   const height = 46;
