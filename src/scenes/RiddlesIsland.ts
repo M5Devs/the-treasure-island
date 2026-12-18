@@ -358,7 +358,7 @@ export class RiddlesIsland extends StageScene {
     const solved = this.clues.filter((clue) => clue.solved).length;
     const parts = [t('stage.label', { n: digits(this.stage) })];
     if (this.board?.title) parts.push(this.board.title);
-    parts.push(`${digits(solved)} / ${digits(this.clues.length)}`);
+    parts.push(`${digits(solved)} ${t('game.of')} ${digits(this.clues.length)}`);
     return parts.join(' · ');
   }
 }

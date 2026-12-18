@@ -116,6 +116,12 @@ export type TKey =
   | 'words.found'
   | 'words.solved'
   | 'words.theme'
+  | 'cat.animals'
+  | 'cat.colors'
+  | 'cat.fruits'
+  | 'cat.jobs'
+  | 'cat.nature'
+  | 'cat.space'
   | 'words.tapOrder'
   | 'riddles.board'
   | 'riddles.clue'
@@ -282,6 +288,12 @@ const STRINGS: Dict = {
   'words.found': { ar: 'وجدتها!', en: 'Found it!' },
   'words.solved': { ar: 'أحسنت! الكلمة صحيحة', en: 'Great! That’s the word' },
   'words.theme': { ar: 'الموضوع', en: 'Theme' },
+  'cat.animals': { ar: 'الحيوانات', en: 'Animals' },
+  'cat.colors': { ar: 'الألوان', en: 'Colours' },
+  'cat.fruits': { ar: 'الفواكه', en: 'Fruits' },
+  'cat.jobs': { ar: 'المهن', en: 'Jobs' },
+  'cat.nature': { ar: 'الطبيعة', en: 'Nature' },
+  'cat.space': { ar: 'الفضاء', en: 'Space' },
   'words.tapOrder': {
     ar: 'المس الحروف بالترتيب لتكوين الكلمة',
     en: 'Tap the letters in order to build the word',
@@ -361,6 +373,20 @@ export function t(key: TKey, vars?: Record<string, string | number>): string {
 const EASTERN_DIGITS = ['٠', '١', '٢', '٣', '٤', '٥', '٦', '٧', '٨', '٩'];
 
 /** Localised digits: Eastern-Arabic in AR mode, Western in EN mode. */
+const CATEGORY_KEYS: Record<string, TKey> = {
+  animals: 'cat.animals',
+  colors: 'cat.colors',
+  fruits: 'cat.fruits',
+  jobs: 'cat.jobs',
+  nature: 'cat.nature',
+  space: 'cat.space',
+};
+
+export function categoryLabel(category: string): string {
+  const key = CATEGORY_KEYS[category];
+  return key ? t(key) : category;
+}
+
 export function digits(value: number | string, lang: Lang = current): string {
   const text = String(value);
   if (lang === 'en') return text;

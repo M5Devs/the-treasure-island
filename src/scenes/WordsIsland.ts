@@ -8,7 +8,7 @@ import { makeButton } from '../ui/button';
 import { makePill } from '../ui/pill';
 import { COLORS, hex, shade } from '../ui/theme';
 import { getDifficulty } from '../core/settings';
-import { digits, getLang, t, textStyle, type Lang } from '../i18n';
+import { categoryLabel, digits, getLang, t, textStyle, type Lang } from '../i18n';
 import { sfx } from '../core/audio';
 import { starBurst } from '../gfx/particles';
 
@@ -117,7 +117,7 @@ export class WordsIsland extends StageScene {
     this.roundLayer.add(card);
 
     this.roundLayer.add(
-      makePill(this, DESIGN_WIDTH / 2, 164, `${t('words.theme')}: ${entry.category}`, {
+      makePill(this, DESIGN_WIDTH / 2, 164, `${t('words.theme')}: ${categoryLabel(entry.category)}`, {
         fill: COLORS.teal,
         fontSize: 19,
         height: 38,
@@ -532,7 +532,7 @@ export class WordsIsland extends StageScene {
     if (this.stage === 3) {
       return `${t('stage.label', { n: digits(this.stage) })} · ${t('words.search')}`;
     }
-    const round = `${digits(this.roundIndex + 1)} / ${digits(this.queue.length)}`;
+    const round = `${t('game.round')} ${digits(this.roundIndex + 1)} ${t('game.of')} ${digits(this.queue.length)}`;
     return `${t('stage.label', { n: digits(this.stage) })} · ${round}`;
   }
 }
