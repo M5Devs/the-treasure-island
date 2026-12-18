@@ -213,7 +213,10 @@ Example: a “Colours Forest” island with the id `colors`.
   confirm the game still looks right without gradients or tints.
 - Verify: AR/EN switching, mute, progress after reload, offline reload (service worker), and 16:9
   letterboxing inside a 4:3 window. Click every card near its corners — the whole card must react.
-- The debug surface `window.__ti` drives headless checks: `__ti.state()` (scene, stage, round,
+- `npm run e2e` runs the headless Chromium suites in `tools/e2e/` (63 checks: map, stages,
+  words, riddles, difficulty, hit areas, AR/EN, mute, offline reload, both renderers). Start a
+  server for `dist/` first — see [`tools/e2e/README.md`](tools/e2e/README.md).
+- The debug surface `window.__ti` drives those checks: `__ti.state()` (scene, stage, round,
   language, mute, difficulty, stars), `__ti.targets()` (interactive widgets with world bounds),
   `__ti.texts()`, `__ti.answer()` and `__ti.data(key)` for per-scene test data such as the current
   word pieces.

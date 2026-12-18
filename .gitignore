@@ -22,3 +22,4 @@ ti-shot-*.png
 .env
 .env.*
 !.env.example
+.e2e-shots/
