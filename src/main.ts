@@ -41,6 +41,13 @@ const game = new Phaser.Game({
 
 installDebugHook(game);
 
-window.addEventListener('pointerdown', () => sfx.unlock(), { once: true });
+window.addEventListener(
+  'pointerdown',
+  () => {
+    sfx.unlock();
+    sfx.ensureAmbient();
+  },
+  { once: true },
+);
 
 registerSW({ immediate: true });

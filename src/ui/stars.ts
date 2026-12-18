@@ -1,5 +1,6 @@
 import Phaser from 'phaser';
 import { COLORS, shade } from './theme';
+import { digits, textStyle } from '../i18n';
 
 export function starPoints(cx: number, cy: number, outer: number, inner = outer * 0.45): Phaser.Geom.Point[] {
   const points: Phaser.Geom.Point[] = [];
@@ -70,5 +71,35 @@ export function createStarRow(
     }
     x += size * 2 + gap;
   }
+  return container;
+}
+
+/** Compact "★ 12 / 45" counter used in the map HUD. */
+export function createStarCounter(
+  scene: Phaser.Scene,
+  x: number,
+  y: number,
+  filled: number,
+  total: number,
+): Phaser.GameObjects.Container {
+  const container = scene.add.container(x, y);
+  const text = scene.add
+    .text(22, 0, `${digits(filled)} / ${digits(total)}`, textStyle(22, '#fff6df'))
+    .setOrigin(0.5);
+  const width = Math.max(126, text.width + 96);
+  const height = 46;
+  const g = scene.add.graphics();
+  g.fillStyle(0x04121f, 0.25);
+  g.fillRoundedRect(-width / 2, -height / 2 + 4, width, height, height / 2);
+  g.fillStyle(COLORS.ink, 1);
+  g.fillRoundedRect(-width / 2, -height / 2, width, height, height / 2);
+  g.fillStyle(shade(COLORS.ink, 0.28), 0.45);
+  g.fillRoundedRect(-width / 2 + 14, -height / 2 + 6, width - 28, height * 0.3, 8);
+  container.add(g);
+  const star = scene.add.graphics();
+  drawStar(star, -width / 2 + 32, 0, 15, true);
+  container.add(star);
+  container.add(text);
+  container.setData('width', width);
   return container;
 }

@@ -10,10 +10,21 @@ function readMuted(): boolean {
   }
 }
 
+function readAmbient(): boolean {
+  try {
+    return localStorage.getItem(STORAGE_KEYS.ambient) !== '0';
+  } catch {
+    return true;
+  }
+}
+
 class AudioBus {
   private ctx: AudioContext | null = null;
   private master: GainNode | null = null;
   private muted = readMuted();
+  private ambient = readAmbient();
+  private ambientGain: GainNode | null = null;
+  private ambientNodes: OscillatorNode[] = [];
 
   isMuted(): boolean {
     return this.muted;
@@ -34,6 +45,91 @@ class AudioBus {
   toggleMuted(): boolean {
     this.setMuted(!this.muted);
     return this.muted;
+  }
+
+  isAmbientOn(): boolean {
+    return this.ambient;
+  }
+
+  setAmbient(on: boolean): void {
+    this.ambient = on;
+    try {
+      localStorage.setItem(STORAGE_KEYS.ambient, on ? '1' : '0');
+    } catch {
+      /* private mode */
+    }
+    if (on) this.startAmbient();
+    else this.stopAmbient();
+  }
+
+  toggleAmbient(): boolean {
+    this.setAmbient(!this.ambient);
+    return this.ambient;
+  }
+
+  /** Starts the ambient pad if the player enabled it (call after a user gesture). */
+  ensureAmbient(): void {
+    if (this.ambient) this.startAmbient();
+  }
+
+  private startAmbient(): void {
+    this.unlock();
+    const ctx = this.ctx;
+    const master = this.master;
+    if (!ctx || !master || this.ambientGain) return;
+
+    const gain = ctx.createGain();
+    gain.gain.value = 0.0001;
+    gain.connect(master);
+
+    const filter = ctx.createBiquadFilter();
+    filter.type = 'lowpass';
+    filter.frequency.value = 720;
+    filter.Q.value = 0.4;
+    filter.connect(gain);
+
+    const voices = [110, 164.81, 220, 329.63];
+    voices.forEach((freq, index) => {
+      const osc = ctx.createOscillator();
+      osc.type = index % 2 === 0 ? 'sine' : 'triangle';
+      osc.frequency.value = freq;
+      const voice = ctx.createGain();
+      voice.gain.value = 0.055 / (index + 1);
+      osc.connect(voice);
+      voice.connect(filter);
+
+      const lfo = ctx.createOscillator();
+      lfo.frequency.value = 0.05 + index * 0.027;
+      const lfoGain = ctx.createGain();
+      lfoGain.gain.value = 0.018 / (index + 1);
+      lfo.connect(lfoGain);
+      lfoGain.connect(voice.gain);
+      osc.start();
+      lfo.start();
+      this.ambientNodes.push(osc, lfo);
+    });
+
+    gain.gain.setTargetAtTime(0.2, ctx.currentTime, 1.6);
+    this.ambientGain = gain;
+  }
+
+  private stopAmbient(): void {
+    const gain = this.ambientGain;
+    const nodes = this.ambientNodes;
+    this.ambientGain = null;
+    this.ambientNodes = [];
+    if (!gain || !this.ctx) return;
+    gain.gain.setTargetAtTime(0.0001, this.ctx.currentTime, 0.25);
+    window.setTimeout(() => {
+      nodes.forEach((node) => {
+        try {
+          node.stop();
+        } catch {
+          /* already stopped */
+        }
+      });
+      gain.disconnect();
+    }, 800);
   }
 
   /** Must be called from a user gesture (pointerdown) to satisfy autoplay policies. */

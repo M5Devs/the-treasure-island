@@ -9,16 +9,25 @@ export const SCENE_KEYS = {
   letters: 'LettersIsland',
   numbers: 'NumbersIsland',
   shapes: 'ShapesIsland',
+  words: 'WordsIsland',
+  riddles: 'RiddlesIsland',
 } as const;
 
 export const STORAGE_KEYS = {
   lang: 'ti.lang.v1',
-  progress: 'ti.progress.v1',
+  progress: 'ti.progress.v2',
+  legacyProgress: 'ti.progress.v1',
   muted: 'ti.muted.v1',
+  ambient: 'ti.ambient.v1',
+  difficulty: 'ti.difficulty.v1',
 } as const;
 
 export const ROUNDS = {
-  letters: 8,
+  letters: 6,
   numbers: 6,
   shapes: 6,
+  words: 3,
+  riddles: 3,
 } as const;
+
+export const STAGES_PER_ISLAND = 3;

@@ -3,7 +3,16 @@ import { ChunkyCard } from './card';
 import { COLORS, hex, shade } from './theme';
 import { textStyle } from '../i18n';
 
-export type IconKind = 'sound-on' | 'sound-off' | 'globe' | 'reset' | 'back' | 'lock' | 'play';
+export type IconKind =
+  | 'sound-on'
+  | 'sound-off'
+  | 'globe'
+  | 'reset'
+  | 'back'
+  | 'lock'
+  | 'play'
+  | 'gear'
+  | 'music';
 
 export interface ButtonOptions {
   x: number;
@@ -154,6 +163,40 @@ export function drawIcon(
     case 'play': {
       g.fillStyle(color, 1);
       g.fillTriangle(-s * 0.38 * dir, -s * 0.62, -s * 0.38 * dir, s * 0.62, s * 0.66 * dir, 0);
+      break;
+    }
+    case 'gear': {
+      g.fillStyle(color, 1);
+      const teeth = 8;
+      for (let i = 0; i < teeth; i += 1) {
+        const angle = (i / teeth) * Math.PI * 2;
+        const cos = Math.cos(angle);
+        const sin = Math.sin(angle);
+        const inner = s * 0.52;
+        const outer = s * 0.86;
+        const halfWidth = s * 0.16;
+        g.fillPoints(
+          [
+            new Phaser.Geom.Point(cos * inner - sin * halfWidth, sin * inner + cos * halfWidth),
+            new Phaser.Geom.Point(cos * outer - sin * halfWidth * 0.8, sin * outer + cos * halfWidth * 0.8),
+            new Phaser.Geom.Point(cos * outer + sin * halfWidth * 0.8, sin * outer - cos * halfWidth * 0.8),
+            new Phaser.Geom.Point(cos * inner + sin * halfWidth, sin * inner - cos * halfWidth),
+          ],
+          true,
+        );
+      }
+      g.fillCircle(0, 0, s * 0.62);
+      g.fillStyle(0xfff6df, 1);
+      g.fillCircle(0, 0, s * 0.26);
+      break;
+    }
+    case 'music': {
+      g.fillStyle(color, 1);
+      g.fillEllipse(-s * 0.42, s * 0.42, s * 0.5, s * 0.38);
+      g.fillEllipse(s * 0.42, s * 0.18, s * 0.5, s * 0.38);
+      g.fillRoundedRect(-s * 0.24, -s * 0.5, s * 0.13, s * 0.94, 3);
+      g.fillRoundedRect(s * 0.6, -s * 0.74, s * 0.13, s * 0.94, 3);
+      g.fillRoundedRect(-s * 0.24, -s * 0.56, s * 0.97, s * 0.18, 4);
       break;
     }
   }

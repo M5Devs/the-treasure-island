@@ -24,27 +24,80 @@ export type TKey =
   | 'map.treasureReady'
   | 'map.treasureOpen'
   | 'map.treasureHint'
+  | 'map.settings'
+  | 'map.stages'
   | 'island.letters.name'
   | 'island.letters.sub'
   | 'island.numbers.name'
   | 'island.numbers.sub'
   | 'island.shapes.name'
   | 'island.shapes.sub'
+  | 'island.words.name'
+  | 'island.words.sub'
+  | 'island.riddles.name'
+  | 'island.riddles.sub'
   | 'island.progress'
+  | 'stage.title'
+  | 'stage.label'
+  | 'stage.pick'
+  | 'stage.locked'
+  | 'stage.lockedHint'
+  | 'stage.done'
+  | 'stage.letters.s1'
+  | 'stage.letters.s2'
+  | 'stage.letters.s3'
+  | 'stage.numbers.s1'
+  | 'stage.numbers.s2'
+  | 'stage.numbers.s3'
+  | 'stage.shapes.s1'
+  | 'stage.shapes.s2'
+  | 'stage.shapes.s3'
+  | 'stage.words.s1'
+  | 'stage.words.s2'
+  | 'stage.words.s3'
+  | 'stage.riddles.s1'
+  | 'stage.riddles.s2'
+  | 'stage.riddles.s3'
+  | 'settings.title'
+  | 'settings.open'
+  | 'settings.difficulty'
+  | 'settings.easy'
+  | 'settings.medium'
+  | 'settings.hard'
+  | 'settings.easyHint'
+  | 'settings.mediumHint'
+  | 'settings.hardHint'
+  | 'settings.audio'
+  | 'settings.sfx'
+  | 'settings.ambient'
+  | 'settings.language'
+  | 'settings.reset'
+  | 'settings.close'
+  | 'settings.on'
+  | 'settings.off'
   | 'game.round'
   | 'game.of'
   | 'game.findLetter'
+  | 'game.matchLetter'
+  | 'game.pickWord'
   | 'game.example'
   | 'game.countItems'
   | 'game.findShape'
+  | 'game.matchShape'
+  | 'game.missingNumber'
+  | 'game.mathPrompt'
+  | 'game.patternPrompt'
+  | 'game.whatIsIt'
   | 'game.correct'
   | 'game.wrong'
   | 'game.tryAgain'
   | 'game.wellDone'
   | 'game.islandDone'
+  | 'game.stageDone'
   | 'game.starsEarned'
   | 'game.playAgain'
   | 'game.backToMap'
+  | 'game.nextStage'
   | 'game.treasureUnlocked'
   | 'game.treasureBody'
   | 'game.treasurePieces'
@@ -53,6 +106,25 @@ export type TKey =
   | 'game.perfect'
   | 'game.nice'
   | 'game.keepTrying'
+  | 'words.build'
+  | 'words.chunks'
+  | 'words.search'
+  | 'words.undo'
+  | 'words.clear'
+  | 'words.hint'
+  | 'words.found'
+  | 'words.solved'
+  | 'words.theme'
+  | 'words.tapOrder'
+  | 'riddles.board'
+  | 'riddles.clue'
+  | 'riddles.letters'
+  | 'riddles.hint'
+  | 'riddles.undo'
+  | 'riddles.clear'
+  | 'riddles.solved'
+  | 'riddles.pickClue'
+  | 'riddles.allSolved'
   | 'shape.circle'
   | 'shape.triangle'
   | 'shape.square'
@@ -90,40 +162,105 @@ const STRINGS: Dict = {
   'map.totalStars': { ar: 'مجموع النجوم', en: 'Total stars' },
   'map.treasure': { ar: 'صندوق الكنز', en: 'Treasure Chest' },
   'map.treasureLocked': {
-    ar: 'أكمل الجزر الثلاث لفتح الكنز',
-    en: 'Complete all 3 islands to open the chest',
+    ar: 'أكمل الجزر الخمس لفتح الكنز',
+    en: 'Complete all 5 islands to open the chest',
   },
   'map.treasureReady': { ar: 'الكنز جاهز! المس لفتحه', en: 'The treasure is ready! Tap to open' },
   'map.treasureOpen': { ar: 'افتح الكنز', en: 'Open the chest' },
   'map.treasureHint': { ar: 'الكنز مغلق', en: 'The chest is locked' },
+  'map.settings': { ar: 'الإعدادات', en: 'Settings' },
+  'map.stages': { ar: 'المراحل', en: 'Stages' },
   'island.letters.name': { ar: 'خليج الحروف', en: 'Letters Cove' },
   'island.letters.sub': { ar: 'تعرّف على الحروف', en: 'Meet the letters' },
   'island.numbers.name': { ar: 'شعاب الأرقام', en: 'Numbers Reef' },
   'island.numbers.sub': { ar: 'عدّ الكنوز', en: 'Count the treasure' },
   'island.shapes.name': { ar: 'بحيرة الأشكال', en: 'Shapes Lagoon' },
   'island.shapes.sub': { ar: 'طابق الأشكال', en: 'Match the shapes' },
+  'island.words.name': { ar: 'جزيرة الكلمات', en: 'Words Island' },
+  'island.words.sub': { ar: 'كوّن الكلمات', en: 'Build the words' },
+  'island.riddles.name': { ar: 'جزيرة الألغاز', en: 'Riddles Island' },
+  'island.riddles.sub': { ar: 'حلّ الألغاز', en: 'Solve the riddles' },
   'island.progress': { ar: 'التقدم', en: 'Progress' },
+  'stage.title': { ar: 'المراحل', en: 'Stages' },
+  'stage.label': { ar: 'المرحلة {n}', en: 'Stage {n}' },
+  'stage.pick': { ar: 'اختر مرحلة لتلعب', en: 'Pick a stage to play' },
+  'stage.locked': { ar: 'مقفلة', en: 'Locked' },
+  'stage.lockedHint': {
+    ar: 'أكمل المرحلة السابقة أولاً',
+    en: 'Finish the previous stage first',
+  },
+  'stage.done': { ar: 'مكتملة', en: 'Complete' },
+  'stage.letters.s1': { ar: 'طابق الحرف نفسه', en: 'Match the same letter' },
+  'stage.letters.s2': { ar: 'أول حرف في الكلمة', en: 'First letter of the word' },
+  'stage.letters.s3': { ar: 'اعرف الكلمة من التلميح', en: 'Find the word from the clue' },
+  'stage.numbers.s1': { ar: 'عدّ العملات', en: 'Count the coins' },
+  'stage.numbers.s2': { ar: 'الرقم الناقص', en: 'The missing number' },
+  'stage.numbers.s3': { ar: 'جمع وطرح بسيط', en: 'Simple adding and taking away' },
+  'stage.shapes.s1': { ar: 'طابق الشكل نفسه', en: 'Match the same shape' },
+  'stage.shapes.s2': { ar: 'اعثر على الشكل المطلوب', en: 'Find the requested shape' },
+  'stage.shapes.s3': { ar: 'أكمل النمط', en: 'Complete the pattern' },
+  'stage.words.s1': { ar: 'خلطة الحروف', en: 'Letter scramble' },
+  'stage.words.s2': { ar: 'مقاطع الكلمات', en: 'Word chunks' },
+  'stage.words.s3': { ar: 'ابحث عن الكلمات', en: 'Word search' },
+  'stage.riddles.s1': { ar: 'لوحة سهلة', en: 'Gentle board' },
+  'stage.riddles.s2': { ar: 'لوحة متوسطة', en: 'Medium board' },
+  'stage.riddles.s3': { ar: 'لوحة الأبطال', en: 'Champion board' },
+  'settings.title': { ar: 'الإعدادات', en: 'Settings' },
+  'settings.open': { ar: 'افتح الإعدادات', en: 'Open settings' },
+  'settings.difficulty': { ar: 'مستوى الصعوبة', en: 'Difficulty level' },
+  'settings.easy': { ar: 'سهل', en: 'Easy' },
+  'settings.medium': { ar: 'متوسط', en: 'Medium' },
+  'settings.hard': { ar: 'صعب', en: 'Hard' },
+  'settings.easyHint': {
+    ar: 'من ٤ إلى ٥ سنوات: كلمات قصيرة وأرقام صغيرة و٣ خيارات.',
+    en: 'Ages 4–5: short words, small numbers, 3 choices.',
+  },
+  'settings.mediumHint': {
+    ar: 'من ٥ إلى ٧ سنوات: كلمات متوسطة وجمع بسيط و٤ خيارات.',
+    en: 'Ages 5–7: medium words, simple adding, 4 choices.',
+  },
+  'settings.hardHint': {
+    ar: 'من ٧ سنوات فأكثر: كلمات أطول وطرح وألغاز أكبر.',
+    en: 'Ages 7+: longer words, taking away, bigger puzzles.',
+  },
+  'settings.audio': { ar: 'الصوت', en: 'Audio' },
+  'settings.sfx': { ar: 'المؤثرات', en: 'Sound effects' },
+  'settings.ambient': { ar: 'الموسيقى', en: 'Background music' },
+  'settings.language': { ar: 'اللغة', en: 'Language' },
+  'settings.reset': { ar: 'تصفير التقدم', en: 'Reset progress' },
+  'settings.close': { ar: 'تم', en: 'Done' },
+  'settings.on': { ar: 'مفعّل', en: 'On' },
+  'settings.off': { ar: 'مكتوم', en: 'Off' },
   'game.round': { ar: 'الجولة', en: 'Round' },
   'game.of': { ar: 'من', en: 'of' },
   'game.findLetter': {
     ar: 'أي حرف تبدأ به هذه الكلمة؟',
     en: 'Which letter does this word start with?',
   },
+  'game.matchLetter': { ar: 'أي حرف يشبه هذا الحرف؟', en: 'Which letter matches this one?' },
+  'game.pickWord': { ar: 'أي كلمة تبدأ بحرف {letter}؟', en: 'Which word starts with {letter}?' },
   'game.example': { ar: 'مثال', en: 'Example' },
   'game.countItems': { ar: 'كم عدد ما تراه؟', en: 'How many do you see?' },
   'game.findShape': { ar: 'أين {shape}؟', en: 'Where is the {shape}?' },
+  'game.matchShape': { ar: 'أي شكل يشبه هذا الشكل؟', en: 'Which shape matches this one?' },
+  'game.missingNumber': { ar: 'ما الرقم الناقص؟', en: 'Which number is missing?' },
+  'game.mathPrompt': { ar: 'كم يساوي؟', en: 'What is the answer?' },
+  'game.patternPrompt': { ar: 'أكمل النمط', en: 'Complete the pattern' },
+  'game.whatIsIt': { ar: 'ما هذا؟', en: 'What is it?' },
   'game.correct': { ar: 'أحسنت!', en: 'Correct!' },
   'game.wrong': { ar: 'حاول مرة أخرى', en: 'Try again' },
   'game.tryAgain': { ar: 'حاول مرة أخرى', en: 'Try again' },
   'game.wellDone': { ar: 'أحسنت يا قرصان!', en: 'Well done, pirate!' },
   'game.islandDone': { ar: 'أكملت {island}!', en: 'You finished {island}!' },
+  'game.stageDone': { ar: 'أكملت المرحلة {n}!', en: 'You finished stage {n}!' },
   'game.starsEarned': { ar: 'نجومك', en: 'Your stars' },
   'game.playAgain': { ar: 'العب مرة أخرى', en: 'Play again' },
   'game.backToMap': { ar: 'خريطة الكنز', en: 'Treasure map' },
+  'game.nextStage': { ar: 'المرحلة التالية', en: 'Next stage' },
   'game.treasureUnlocked': { ar: 'وجدت الكنز!', en: 'You found the treasure!' },
   'game.treasureBody': {
-    ar: 'أنت الآن قرصان حقيقي! جمعت كل النجوم ووصلت إلى الكنز.',
-    en: 'You are a real pirate now! You collected every star and reached the treasure.',
+    ar: 'أنت الآن قرصان حقيقي! أكملت الجزر الخمس ووصلت إلى الكنز.',
+    en: 'You are a real pirate now! You cleared all five islands and reached the treasure.',
   },
   'game.treasurePieces': { ar: 'قطع الكنز', en: 'Treasure pieces' },
   'game.pieceEarned': {
@@ -134,6 +271,28 @@ const STRINGS: Dict = {
   'game.perfect': { ar: 'مثالي!', en: 'Perfect!' },
   'game.nice': { ar: 'رائع!', en: 'Nice!' },
   'game.keepTrying': { ar: 'واصل المحاولة!', en: 'Keep trying!' },
+  'words.build': { ar: 'كوّن الكلمة', en: 'Build the word' },
+  'words.chunks': { ar: 'اجمع المقاطع', en: 'Join the chunks' },
+  'words.search': { ar: 'ابحث عن الكلمات', en: 'Find the words' },
+  'words.undo': { ar: 'تراجع', en: 'Undo' },
+  'words.clear': { ar: 'مسح', en: 'Clear' },
+  'words.hint': { ar: 'تلميح', en: 'Hint' },
+  'words.found': { ar: 'وجدتها!', en: 'Found it!' },
+  'words.solved': { ar: 'أحسنت! الكلمة صحيحة', en: 'Great! That’s the word' },
+  'words.theme': { ar: 'الموضوع', en: 'Theme' },
+  'words.tapOrder': {
+    ar: 'المس الحروف بالترتيب لتكوين الكلمة',
+    en: 'Tap the letters in order to build the word',
+  },
+  'riddles.board': { ar: 'لوحة الألغاز', en: 'Riddle board' },
+  'riddles.clue': { ar: 'تلميح', en: 'Clue' },
+  'riddles.letters': { ar: '{n} حروف', en: '{n} letters' },
+  'riddles.hint': { ar: 'تلميح', en: 'Hint' },
+  'riddles.undo': { ar: 'تراجع', en: 'Undo' },
+  'riddles.clear': { ar: 'مسح', en: 'Clear' },
+  'riddles.solved': { ar: 'حلّيتها!', en: 'Solved!' },
+  'riddles.pickClue': { ar: 'اختر تلميحاً ثم ركّب الكلمة', en: 'Pick a clue, then build the word' },
+  'riddles.allSolved': { ar: 'حلّيت كل الألغاز!', en: 'You solved every riddle!' },
   'shape.circle': { ar: 'الدائرة', en: 'circle' },
   'shape.triangle': { ar: 'المثلث', en: 'triangle' },
   'shape.square': { ar: 'المربع', en: 'square' },

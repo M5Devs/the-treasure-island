@@ -2,12 +2,15 @@ import Phaser from 'phaser';
 import { getLang } from '../i18n';
 import { sfx } from './audio';
 import { loadProgress, totalStars, type Progress } from './progress';
+import { getDifficulty, type Difficulty } from './settings';
 import type { HitTarget } from '../ui/hitTargets';
 
 export interface TiDebugState {
   scene: string | null;
   lang: string;
   muted: boolean;
+  ambient: boolean;
+  difficulty: Difficulty;
   stars: number;
   progress: Progress;
 }
@@ -43,6 +46,8 @@ export function installDebugHook(game: Phaser.Game): void {
         scene: scene ? scene.scene.key : null,
         lang: getLang(),
         muted: sfx.isMuted(),
+        ambient: sfx.isAmbientOn(),
+        difficulty: getDifficulty(),
         stars: totalStars(progress),
         progress,
       };

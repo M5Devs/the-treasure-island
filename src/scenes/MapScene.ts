@@ -10,9 +10,10 @@ import { confettiRain, starBurst } from '../gfx/particles';
 import { ChunkyCard } from '../ui/card';
 import { makeButton, makeIconButton } from '../ui/button';
 import { makePill } from '../ui/pill';
-import { createStarRow } from '../ui/stars';
+import { createStarCounter, createStarRow } from '../ui/stars';
 import { createLanguageButton, createSoundButton } from '../ui/toggles';
 import { openDialog, showToast } from '../ui/dialog';
+import { openSettings } from '../ui/settings';
 import { celebrate } from '../ui/celebration';
 import { trackHitTarget } from '../ui/hitTargets';
 import { COLORS, hex } from '../ui/theme';
@@ -26,7 +27,7 @@ import {
   type IslandId,
   type Progress,
 } from '../core/progress';
-import { digits, getLang, t, textStyle } from '../i18n';
+import { getLang, t, textStyle } from '../i18n';
 import { sfx } from '../core/audio';
 
 interface IslandNode {
@@ -453,35 +454,33 @@ export class MapScene extends Phaser.Scene {
       onClick: () => this.confirmReset(),
     }).setDepth(90);
 
+    makeIconButton(this, {
+      x: 146,
+      y: 62,
+      size: 64,
+      icon: 'gear',
+      name: 'map:settings',
+      onClick: () => this.openSettingsPanel(),
+    }).setDepth(90);
+
     createLanguageButton(this, DESIGN_WIDTH - 64, 62, () => this.scene.restart()).setDepth(90);
     createSoundButton(this, DESIGN_WIDTH - 146, 62).setDepth(90);
 
-    const starPill = makePill(this, 228, 62, '', { fill: COLORS.ink, height: 46, fontSize: 22 });
+    const starPill = createStarCounter(this, 316, 62, totalStars(this.progress), 9);
     starPill.setDepth(90);
-    const starIcon = this.add.graphics();
-    starIcon.fillStyle(COLORS.gold, 1);
-    starIcon.fillPoints(
-      [
-        new Phaser.Geom.Point(-40, -13),
-        new Phaser.Geom.Point(-34, -3),
-        new Phaser.Geom.Point(-22, -1),
-        new Phaser.Geom.Point(-31, 8),
-        new Phaser.Geom.Point(-28, 20),
-        new Phaser.Geom.Point(-40, 13),
-        new Phaser.Geom.Point(-52, 20),
-        new Phaser.Geom.Point(-49, 8),
-        new Phaser.Geom.Point(-58, -1),
-        new Phaser.Geom.Point(-46, -3),
-      ],
-      true,
-    );
-    starPill.add(starIcon);
-    const starsText = this.add
-      .text(10, 0, `${digits(totalStars(this.progress))} / ${digits(9)}`, textStyle(22, '#fff6df'))
-      .setOrigin(0.5);
-    starPill.add(starsText);
 
     this.showHint();
+  }
+
+  private openSettingsPanel(): void {
+    sfx.play('click');
+    openSettings(this, {
+      onLanguageChange: () => this.scene.restart(),
+      onReset: () => {
+        this.registry.remove('ti.selected');
+        this.scene.restart();
+      },
+    });
   }
 
   private confirmReset(): void {
