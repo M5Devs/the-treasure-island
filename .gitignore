@@ -9,3 +9,14 @@ test-results/
 playwright-report/
 .vite/
 .openhands/
+
+# local temp / editor / test artifacts
+*.tmp
+*.bak
+.cache/
+screenshot*.png
+*-shot-*.png
+ti-shot-*.png
+.env
+.env.*
+!.env.example
