@@ -8,6 +8,8 @@ Thumbs.db
 test-results/
 playwright-report/
 .vite/
+coverage/
+logs/
 .openhands/
 
 # local temp / editor / test artifacts
