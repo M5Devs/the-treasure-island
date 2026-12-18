@@ -147,9 +147,9 @@ export class MapScene extends Phaser.Scene {
 
     const ring = this.add.graphics();
     ring.lineStyle(7, COLORS.goldLight, 0.95);
-    ring.strokeEllipse(0, 40, 330, 104);
+    ring.strokeEllipse(0, 42, 356, 116);
     ring.lineStyle(3, COLORS.gold, 0.5);
-    ring.strokeEllipse(0, 40, 348, 116);
+    ring.strokeEllipse(0, 42, 374, 128);
     ring.setAlpha(0);
     container.add(ring);
 

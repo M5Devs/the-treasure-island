@@ -39,6 +39,8 @@ export function makeButton(scene: Phaser.Scene, opts: ButtonOptions): ChunkyCard
       strokeThickness: 5,
     })
     .setOrigin(0.5);
+  const maxWidth = opts.width - 26;
+  if (label.width > maxWidth) label.setScale(maxWidth / label.width);
   card.content.add(label);
   return card;
 }
